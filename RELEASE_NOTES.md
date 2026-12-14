@@ -15,7 +15,7 @@
 
 ### Breaking changes
 
-- Change the default HTTP port from 1390 to 3070. Update browser URLs, firewall rules, and proxy settings. Set `PORT=1390` in local deployments that use port 1390. Set the Compose port mapping to 1390 for Compose deployments on that port.
+- Change the default HTTP port from 1390 to 3070. Update browser URLs, firewall rules, and proxy settings. Set `PORT=1390` to use port 1390 in local or Compose deployments.
 
 ## 15.2.0 — 2026-11-23
 
