@@ -17,9 +17,14 @@ Create a task named `Radar Web`. Run these steps with administrator rights.
 
 The task reads `.env` from the repository folder. Give the task account read access to the folder and `.env` file. The app listens on `0.0.0.0:3070` by default.
 
-## Start and stop both tasks
+## Start and stop the web task
 
-If you use the Radar desktop batch files, run `Start Radar Services.bat` to start RTL1090, then Radar Web. Run `Stop Radar Services.bat` to stop Radar Web, then RTL1090.
+Run these commands in PowerShell to control Radar Web:
+
+```powershell
+Start-ScheduledTask -TaskName 'Radar Web'
+Stop-ScheduledTask -TaskName 'Radar Web'
+```
 
 ## Check the task
 

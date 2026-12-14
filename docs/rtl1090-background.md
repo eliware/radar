@@ -32,9 +32,16 @@ Create a task named `RTL1090 ADS-B` in Task Scheduler. Complete these steps with
 
 Keep `rtl1090.exe`, `rtlsdr.dll`, and `libusb-1.0.dll` in the install folder. The account must have access to that folder. The hidden task does not show a window on the desktop.
 
-## Start and stop both tasks
+## Start and stop the receiver task
 
-If you use the Radar desktop batch files, run `Start Radar Services.bat` to start RTL1090, then Radar Web. Run `Stop Radar Services.bat` to stop Radar Web, then RTL1090. The files disable startup triggers after each action.
+Run these commands in PowerShell to control RTL1090:
+
+```powershell
+Start-ScheduledTask -TaskName 'RTL1090 ADS-B'
+Stop-ScheduledTask -TaskName 'RTL1090 ADS-B'
+```
+
+Use the [web background task guide](web-service-background.md) to control Radar Web.
 
 ## Check incoming data
 

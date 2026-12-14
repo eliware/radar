@@ -5,14 +5,16 @@
 ### Changed
 
 - Import the FAA NASR database dated November 26, 2026.
-- Update Puppeteer to 25.19.0.
 - Update the package description and keywords for the aviation web application.
-- Set the default HTTP port to 3070, matching the repository ID.
-- Update the declared npm dependencies.
+- Set the default HTTP port to 3070.
 
 ### Fixed
 
 - Keep the PiAware health check green when UAT traffic is quiet, while retaining its FlightAware, 1090 MHz, and web server checks.
+
+### Breaking changes
+
+- Change the default HTTP port from 1390 to 3070. Update browser URLs, firewall rules, and proxy settings. Set `PORT=1390` in local deployments that use port 1390. Set the Compose port mapping to 1390 for Compose deployments on that port.
 
 ## 15.2.0 — 2026-11-23
 
