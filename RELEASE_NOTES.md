@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.0.1 — 2026-12-14
+
+### Changed
+
+- Update the package version to 19.0.1.
+
 ## 19.0.0 — 2026-12-14
 
 ### Changed

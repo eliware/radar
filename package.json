@@ -1,6 +1,6 @@
 {
   "name": "@eliware/radar",
-  "version": "19.0.0",
+  "version": "19.0.1",
   "type": "module",
   "description": "Displays decoded aircraft data and aviation reference layers in a web application with HTTP and WebSocket interfaces.",
   "keywords": [
