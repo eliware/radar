@@ -1,6 +1,6 @@
 # Linux Compose deployment
 
-This guide runs Radar and readsb together on Linux with RTL-SDR receivers. Docker Compose builds Radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. Radar listens on host TCP port `1390`.
+This guide runs Radar and readsb together on Linux with RTL-SDR receivers. Docker Compose builds Radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. Radar listens on host TCP port `3070`.
 
 ## Requirements
 
@@ -59,7 +59,7 @@ Use `uuidgen` to create UUID values, then keep them stable. Set `ADSBX_SITENAME`
 
 The default Compose stack starts seven containers: `dump978`, `readsb`, `radar`, `adsbx`, `piaware`, `adsblol`, and `fr24`. Set `FR24_UAT_KEY` only after Flightradar24 issues a UAT key. To run only Radar and readsb, disable the feeder services in `compose.yaml` for that host.
 
-Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the host input endpoint. Open Radar at `http://<server-ip>:1390` on the LAN.
+Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the host input endpoint. Open Radar at `http://<server-ip>:3070` on the LAN.
 
 ## Build and check
 
@@ -85,8 +85,8 @@ docker compose ps
 Compose waits for readsb's SBS listener before starting Radar. Check the app endpoints from the host:
 
 ```sh
-curl -i http://127.0.0.1:1390/health
-curl -i http://127.0.0.1:1390/ready
+curl -i http://127.0.0.1:3070/health
+curl -i http://127.0.0.1:3070/ready
 ```
 
 `/health` confirms that Radar responds to requests. `/ready` returns HTTP 200 when Radar connects to readsb and HTTP 503 while that connection is down. Readiness does not depend on aircraft reception. An antenna is not required for a healthy container status.
@@ -97,8 +97,8 @@ After committing app changes, run `npm run deploy:compose` to build and start th
 
 ```sh
 npm run deploy:compose
-curl -i http://127.0.0.1:1390/health
-curl -i http://127.0.0.1:1390/ready
+curl -i http://127.0.0.1:3070/health
+curl -i http://127.0.0.1:3070/ready
 ```
 
 Inspect container state and logs:
@@ -112,7 +112,7 @@ Run these commands to start the receiver decoder again and check Radar's connect
 
 ```sh
 docker compose restart readsb
-curl -i http://127.0.0.1:1390/ready
+curl -i http://127.0.0.1:3070/ready
 ```
 
 If an RTL-SDR is unplugged and re-enumerated, its container can see the new node through the bound USB bus. Check `docker compose logs -f readsb dump978` for device detection, then check `/ready` again. A healthy listener does not confirm RF reception. Check for aircraft after installing the antenna.

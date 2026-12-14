@@ -21,5 +21,5 @@ COPY --chown=node:node public ./public
 COPY --chown=node:node nasr/NASR.sqlite ./nasr/NASR.sqlite
 COPY --from=build --chown=node:node /app/dist ./dist
 USER node
-EXPOSE 1390
+EXPOSE 3070
 CMD ["node", "bin/radar.mjs"]

@@ -1,11 +1,14 @@
 # Release Notes
 
-## 15.2.1 — 2026-11-26
+## 19.0.0 — 2026-12-14
 
 ### Changed
 
 - Import the FAA NASR database dated November 26, 2026.
 - Update Puppeteer to 25.19.0.
+- Update the package description and keywords for the aviation web application.
+- Set the default HTTP port to 3070, matching the repository ID.
+- Update the declared npm dependencies.
 
 ### Fixed
 

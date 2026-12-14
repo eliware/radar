@@ -115,7 +115,10 @@ services:
       READSB_LON: ${ADSB_LON:?Set ADSB_LON in .env}
       READSB_ALT: ${ADSB_ALT:?Set ADSB_ALT in .env}ft
       MLAT_USER: RadarHomeRoof
-      ULTRAFEEDER_CONFIG: "adsb,readsb,30005,beast_in;adsb,in.adsb.lol,30004,beast_reduce_plus_out,uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};mlat,in.adsb.lol,31090,39599,uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},--privacy"
+      ULTRAFEEDER_CONFIG: >-
+        adsb,readsb,30005,beast_in;adsb,in.adsb.lol,30004,beast_reduce_plus_out,
+        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};mlat,in.adsb.lol,31090,39599,
+        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},--privacy
     restart: unless-stopped
     tmpfs:
       - /run/readsb
@@ -158,13 +161,15 @@ services:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:1390/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        - >-
+          fetch('http://127.0.0.1:3070/ready').then((response) => process.exit(response.ok ? 0 : 1))
+          .catch(() => process.exit(1))
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 20s
     ports:
-      - "1390:1390"
+      - "3070:3070"
     restart: unless-stopped
     networks:
       - radar

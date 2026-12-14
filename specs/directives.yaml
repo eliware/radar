@@ -1,7 +1,7 @@
-version: "15.0"
+version: "19.0"
 description: Repository-specific guidance for the Eliware Radar.
 directives:
-  - id: E-1390.0
+  - id: E-3070.0
     dos:
       - Build an aviation app that reads decoded ADS-B records from one RTL1090 TCP stream.
       - Keep the second SDR available to other apps.

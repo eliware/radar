@@ -3,7 +3,7 @@ import { default as createScreenshotLaunchOptions } from "../../../../src/fronte
 
 test("uses default launch locations", () => {
   expect(createScreenshotLaunchOptions()).toEqual({
-    baseUrl: "http://127.0.0.1:1390",
+    baseUrl: "http://127.0.0.1:3070",
     outputDir: "artifacts/screenshots",
     targets: expect.any(Array),
     modes: expect.any(Array),

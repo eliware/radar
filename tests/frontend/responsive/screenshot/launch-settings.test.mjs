@@ -3,7 +3,7 @@ import { default as createScreenshotLaunchSettings } from "../../../../src/front
 
 test("uses default server and output locations", () => {
   expect(createScreenshotLaunchSettings({})).toEqual({
-    baseUrl: "http://127.0.0.1:1390",
+    baseUrl: "http://127.0.0.1:3070",
     outputDir: "artifacts/screenshots",
   });
 });
