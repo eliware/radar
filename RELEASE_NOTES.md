@@ -11,6 +11,7 @@
 ### Fixed
 
 - Keep the PiAware health check green when UAT traffic is quiet, while retaining its FlightAware, 1090 MHz, and web server checks.
+- Preserve ADSB.lol feeder settings across YAML lines so readsb and MLAT start.
 
 ### Breaking changes
 

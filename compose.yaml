@@ -115,10 +115,10 @@ services:
       READSB_LON: ${ADSB_LON:?Set ADSB_LON in .env}
       READSB_ALT: ${ADSB_ALT:?Set ADSB_ALT in .env}ft
       MLAT_USER: RadarHomeRoof
-      ULTRAFEEDER_CONFIG: >-
-        adsb,readsb,30005,beast_in;adsb,in.adsb.lol,30004,beast_reduce_plus_out,
-        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};mlat,in.adsb.lol,31090,39599,
-        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},--privacy
+      ULTRAFEEDER_CONFIG: "adsb,readsb,30005,beast_in;adsb,in.adsb.lol,30004,\
+        beast_reduce_plus_out,uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};\
+        mlat,in.adsb.lol,31090,39599,\
+        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},--privacy"
     restart: unless-stopped
     tmpfs:
       - /run/readsb
