@@ -2,9 +2,9 @@
 
 ## 19.0.1 — 2026-12-14
 
-### Changed
+### Added
 
-- Update the package version to 19.0.1.
+- Add a browser favicon and the standard mobile web app metadata.
 
 ## 19.0.0 — 2026-12-14
 
