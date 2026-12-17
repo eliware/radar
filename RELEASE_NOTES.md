@@ -1,5 +1,18 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-17
+
+### Changed
+
+- Send ADSBExchange and ADSB.lol data through the same Ultrafeeder container. Each destination retains its own UUID.
+- Remove obsolete Compose containers during deployment to prevent duplicate feeds.
+- Update `@eliware/test` and `@eliware/common` to 19.2.0. Refresh the other direct dependencies.
+- Scope the `glob` and `minimatch` overrides to `@eliware/test`.
+
+### Added
+
+- Add `npm run verify:compose` to check both feeder configurations with dummy values.
+
 ## 19.0.1 — 2026-12-14
 
 ### Added

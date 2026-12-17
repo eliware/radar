@@ -54,26 +54,6 @@ services:
     networks:
       - radar
 
-  adsbx:
-    image: ghcr.io/sdr-enthusiasts/docker-adsbexchange:latest
-    depends_on:
-      readsb:
-        condition: service_healthy
-    environment:
-      BEASTHOST: readsb
-      BEASTPORT: "30005"
-      LAT: ${ADSB_LAT:?Set ADSB_LAT in .env}
-      LONG: ${ADSB_LON:?Set ADSB_LON in .env}
-      ALT: ${ADSB_ALT:?Set ADSB_ALT in .env}ft
-      SITENAME: "${ADSBX_SITENAME:-Home Roof}"
-      UUID: ${ADSBX_UUID:?Set ADSBX_UUID in .env}
-      TZ: ${TZ:-UTC}
-    restart: unless-stopped
-    tmpfs:
-      - /run:rw,nosuid,nodev,exec,relatime,size=64M,uid=1000,gid=1000
-    networks:
-      - radar
-
   piaware:
     image: ghcr.io/sdr-enthusiasts/docker-piaware:latest
     depends_on:
@@ -115,10 +95,15 @@ services:
       READSB_LON: ${ADSB_LON:?Set ADSB_LON in .env}
       READSB_ALT: ${ADSB_ALT:?Set ADSB_ALT in .env}ft
       MLAT_USER: RadarHomeRoof
-      ULTRAFEEDER_CONFIG: "adsb,readsb,30005,beast_in;adsb,in.adsb.lol,30004,\
-        beast_reduce_plus_out,uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};\
-        mlat,in.adsb.lol,31090,39599,\
-        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},--privacy"
+      ULTRAFEEDER_CONFIG: "adsb,readsb,30005,beast_in;\
+        adsb,feed1.adsbexchange.com,30004,beast_reduce_plus_out,\
+        uuid=${ADSBX_UUID:?Set ADSBX_UUID in .env};\
+        mlat,feed.adsbexchange.com,31090,uuid=${ADSBX_UUID:?Set ADSBX_UUID in .env},\
+        input_connect=readsb:30005,name=${ADSBX_SITENAME:-Home_Roof};\
+        adsb,in.adsb.lol,30004,beast_reduce_plus_out,\
+        uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env};\
+        mlat,in.adsb.lol,31090,39599,uuid=${ADSBLOL_UUID:?Set ADSBLOL_UUID in .env},\
+        input_connect=readsb:30005,--privacy"
     restart: unless-stopped
     tmpfs:
       - /run/readsb

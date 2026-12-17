@@ -35,7 +35,7 @@ Docker Compose uses these values for feeder containers. `ADSB_LAT`, `ADSB_LON`, 
 | ------------------- | ----------- | ---------------------------------- | ------------------------------------------------------------------------------- |
 | `READSB_DEVICE`     | Unset       | Yes                                | RTL-SDR serial number or device index passed to readsb.                         |
 | `UAT_SDR_DEVICE`    | Unset       | Yes for the default Compose stack. | RTL-SDR serial number used by the dump978 decoder for 978 MHz UAT reception.    |
-| `ADSBX_SITENAME`    | `Home Roof` | No                                 | Optional ADSBX receiver label.                                                  |
+| `ADSBX_SITENAME`    | `Home_Roof` | No                                 | ADSBExchange MLAT name. Use letters, numbers, underscores, or hyphens.          |
 | `ADSBX_UUID`        | Unset       | Yes                                | Stable ADSBX receiver UUID. Create it once with `uuidgen` and keep it.          |
 | `PIAWARE_FEEDER_ID` | Unset       | Yes                                | Stable feeder ID assigned by FlightAware.                                       |
 | `ADSBLOL_UUID`      | Unset       | Yes                                | Stable UUID for the ADSB.lol feeder. Create it once with `uuidgen` and keep it. |

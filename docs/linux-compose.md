@@ -14,9 +14,9 @@ The Compose configuration binds `/dev/bus/usb` into readsb and grants access to 
 
 The dump978 container uses the second receiver and decodes UAT at 978 MHz. Set `UAT_SDR_DEVICE` to that receiver's serial number. The decoder exposes raw UAT on private TCP port `30978`. Readsb combines that input with its 1090 MHz receiver.
 
-The ADSBX container reads readsb Beast data at private TCP endpoint `30005`. It has no SDR access. Radar keeps its SBS connection at endpoint `30003`. Set `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` in `.env` for the antenna location and altitude in feet above sea level.
+The Ultrafeeder container reads readsb Beast data at private TCP endpoint `30005`. It has no SDR access. Radar keeps its SBS connection at endpoint `30003`. Set `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` in `.env` for the antenna location and altitude in feet above sea level.
 
-Radar, ADSBX, and ADSB.lol use these location values. Set `ADSBX_SITENAME` to label the receiver. Create a stable `ADSBX_UUID` with `uuidgen`. This UUID identifies the receiver. It is not an account key.
+Radar and both feeders use these location values. Set `ADSBX_SITENAME` to name the ADSBExchange MLAT receiver. Use letters, numbers, underscores, or hyphens. Create a stable `ADSBX_UUID` with `uuidgen` to identify the receiver.
 
 The Radar image uses Eliware's CentOS 10 Node.js 26 base. The readsb container uses `ghcr.io/wiedehopf/readsb:latest`. Compose checks GHCR for that `latest` tag when you run `docker compose up`.
 
@@ -36,11 +36,11 @@ docker run -it --rm --entrypoint /usr/bin/fr24feed ghcr.io/sdr-enthusiasts/docke
 
 Provide the account email and the antenna location. Use no key at the sharing key prompt. Select receiver option `2` and use port `30978`. Save the new key as `FR24_UAT_KEY` in `.env`. The FR24 container connects to dump978 when that key exists. The decoder runs without this key.
 
-The ADSB.lol Ultrafeeder container runs in network-only mode. It forwards readsb Beast data from endpoint `30005` to ADSB.lol. It does not access the SDR or change Radar's SBS connection.
+The Ultrafeeder container runs in network-only mode. It sends readsb Beast data from endpoint `30005` to ADSBExchange and ADSB.lol. Each destination uses its own UUID and MLAT connection.
 
 Set a stable `ADSBLOL_UUID` in `.env` for the feeder. Radar accepts an optional `ADSBLOL_API_KEY` for re-api aircraft requests. Keep that key private.
 
-The feeder sends MLAT data with receiver privacy enabled. This hides the receiver from the public MLAT map. Start it with `docker compose up -d adsblol`. Check `docker compose logs -f adsblol` for connection status.
+The ADSB.lol MLAT connection uses receiver privacy. This hides the receiver from the public MLAT map. Start the feeder with `docker compose up -d adsblol`. Check `docker compose logs -f adsblol` for both connections.
 
 ## Configure and start
 
@@ -57,7 +57,17 @@ Copy `.env.example` to `.env`. Set `READSB_DEVICE` and `UAT_SDR_DEVICE` to the r
 
 Use `uuidgen` to create UUID values, then keep them stable. Set `ADSBX_SITENAME` to label your receiver. See [Runtime configuration](configuration.md) for all variables.
 
-The default Compose stack starts seven containers: `dump978`, `readsb`, `radar`, `adsbx`, `piaware`, `adsblol`, and `fr24`. Set `FR24_UAT_KEY` only after Flightradar24 issues a UAT key. To run only Radar and readsb, disable the feeder services in `compose.yaml` for that host.
+The default Compose stack starts six containers: `dump978`, `readsb`, `radar`, `piaware`, `adsblol`, and `fr24`. The `adsblol` container handles both destinations. Set `FR24_UAT_KEY` only after Flightradar24 issues a UAT key.
+
+## Verify and revert feeder changes
+
+Run `docker compose config` to inspect both destinations before starting the stack. Keep the output private because it contains feeder UUIDs.
+
+Run `npm run verify:compose` to check both destinations with dummy values. The command requires Docker Compose and does not start containers.
+
+Run `docker compose logs -f adsblol` after an approved deployment. Check the ADSBExchange and ADSB.lol connections separately.
+
+To revert, restore the previous Compose configuration with the standalone `adsbx` container. Follow your deployment process before restarting the stack.
 
 Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the host input endpoint. Open Radar at `http://<server-ip>:3070` on the LAN.
 
@@ -73,12 +83,12 @@ npm run format:check
 npm run build
 ```
 
-Keep changes in this checkout. To build and run the current source through Compose, use `docker compose up -d --build` after making changes.
+Keep changes in this checkout. To build and run the current source through Compose, use `docker compose up -d --build --remove-orphans` after making changes.
 
 Build and start the default stack:
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build --remove-orphans
 docker compose ps
 ```
 
@@ -93,7 +103,7 @@ curl -i http://127.0.0.1:3070/ready
 
 ## Operate
 
-After committing app changes, run `npm run deploy:compose` to build and start the default Compose stack. You can also run `docker compose up -d --build`. Then check both endpoints:
+After committing app changes, run `npm run deploy:compose` to build and start the default Compose stack. You can also run `docker compose up -d --build --remove-orphans`. Then check both endpoints:
 
 ```sh
 npm run deploy:compose
@@ -134,7 +144,7 @@ After updating source or configuration, run:
 ```sh
 git pull
 git lfs pull
-docker compose up -d --build
+docker compose up -d --build --remove-orphans
 ```
 
 ## Browser screenshots
