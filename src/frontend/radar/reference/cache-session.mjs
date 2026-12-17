@@ -30,6 +30,9 @@ function createRadarReferenceCacheSession(scene, location) {
     applyLatest() {
       applier.schedule(latestBounds);
     },
+    destroy() {
+      applier.cancel();
+    },
     clear() {
       latestBounds = null;
       applier.cancel();

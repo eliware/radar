@@ -5,6 +5,10 @@ const RANGE_STEP_NM = 25;
 function createRadarReferenceViewLoader(session, scheduler) {
   let lastKey = "";
   return {
+    destroy() {
+      scheduler.destroy();
+      session.destroy();
+    },
     load(view) {
       const bounds = view && typeof view === "object" ? view : null;
       if (!bounds) {

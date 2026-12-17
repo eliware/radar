@@ -7,6 +7,7 @@ function createRadarReferenceRequestScheduler(fetchRange, onLoaded) {
   let requestedThrough = 0;
   let timer;
   let loading;
+  let destroyed = false;
   const retryPolicy = createRadarReferenceRetryPolicy(NEXT_RANGE_DELAY_MS, 30_000);
 
   function run() {
@@ -15,17 +16,19 @@ function createRadarReferenceRequestScheduler(fetchRange, onLoaded) {
     requestedThrough = start;
     loading = fetchRange(start, end)
       .then((collections) => {
+        if (destroyed) return;
         loadedThrough = end;
         retryPolicy.reset();
         onLoaded(collections);
       })
       .catch(() => {
+        if (destroyed) return;
         requestedThrough = Math.max(requestedThrough, end);
         retryPolicy.recordFailure();
       })
       .finally(() => {
         loading = null;
-        if (requestedThrough > loadedThrough) {
+        if (!destroyed && requestedThrough > loadedThrough) {
           timer = setTimeout(() => ((timer = null), run()), retryPolicy.delay());
         }
       });
@@ -36,10 +39,16 @@ function createRadarReferenceRequestScheduler(fetchRange, onLoaded) {
       return loadedThrough;
     },
     request(target) {
+      if (destroyed) return;
       requestedThrough = Math.max(requestedThrough, target);
       if (loading || timer || requestedThrough <= loadedThrough) return;
       if (loadedThrough) timer = setTimeout(() => ((timer = null), run()), NEXT_RANGE_DELAY_MS);
       else run();
+    },
+    destroy() {
+      destroyed = true;
+      clearTimeout(timer);
+      timer = undefined;
     },
   };
 }

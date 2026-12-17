@@ -59,3 +59,43 @@ test("delays a later range request after the initial range has loaded", async ()
   expect(fetchRange).toHaveBeenCalledTimes(2);
   expect(fetchRange).toHaveBeenLastCalledWith(25, 50);
 });
+
+test("stops retries after destruction", async () => {
+  jest.useFakeTimers();
+  const fetchRange = jest.fn().mockRejectedValue(new Error("offline"));
+  const scheduler = createRadarReferenceRequestScheduler(fetchRange, jest.fn());
+  scheduler.request(25);
+  await flush();
+  scheduler.destroy();
+  scheduler.request(50);
+  await jest.runAllTimersAsync();
+  expect(fetchRange).toHaveBeenCalledTimes(1);
+});
+
+test("ignores a pending response after destruction", async () => {
+  jest.useFakeTimers();
+  let resolve;
+  const fetchRange = jest.fn(() => new Promise((done) => (resolve = done)));
+  const onLoaded = jest.fn();
+  const scheduler = createRadarReferenceRequestScheduler(fetchRange, onLoaded);
+  scheduler.request(25);
+  scheduler.destroy();
+  resolve(["loaded"]);
+  await flush();
+  await jest.runAllTimersAsync();
+  expect(onLoaded).not.toHaveBeenCalled();
+  expect(fetchRange).toHaveBeenCalledTimes(1);
+});
+
+test("ignores a pending failure after destruction", async () => {
+  jest.useFakeTimers();
+  let reject;
+  const fetchRange = jest.fn(() => new Promise((_resolve, fail) => (reject = fail)));
+  const scheduler = createRadarReferenceRequestScheduler(fetchRange, jest.fn());
+  scheduler.request(25);
+  scheduler.destroy();
+  reject(new Error("offline"));
+  await flush();
+  await jest.runAllTimersAsync();
+  expect(fetchRange).toHaveBeenCalledTimes(1);
+});

@@ -14,6 +14,9 @@ function loadDashboardReferences(fetchData, scene, location) {
   const loader = createRadarReferenceLoader(fetchData, scene, location);
   const detach = scene.onViewChange(() => loader.load(scene.getViewportBounds())) ?? (() => {});
   loader.load(scene.getViewportBounds());
-  return detach;
+  return () => {
+    detach();
+    loader.destroy();
+  };
 }
 export default loadDashboardReferences;

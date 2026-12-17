@@ -21,14 +21,17 @@ test("loads viewport references and subscribes to view changes", async () => {
   });
   const fetchData = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
   const detach = loadDashboardReferences(fetchData, scene, {});
-  expect(detach).toBe(detachReference);
+  expect(detach).toEqual(expect.any(Function));
   expect(fetchData).toHaveBeenCalledTimes(6);
   onViewChange();
   expect(scene.getViewportBounds).toHaveBeenCalledTimes(2);
+  detach();
+  expect(detachReference).toHaveBeenCalledTimes(1);
 });
 
 test("skips references when the scene lacks reference methods", () => {
-  expect(loadDashboardReferences(jest.fn(), {}, {})).toEqual(expect.any(Function));
+  const detach = loadDashboardReferences(jest.fn(), {}, {});
+  expect(detach()).toBeUndefined();
 });
 
 test("uses a no-op detach callback when the scene subscription has none", () => {
