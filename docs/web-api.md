@@ -56,7 +56,11 @@ Send a viewport message to set the view radius and source filter:
 
 Set `radiusNm` to the on-screen radius in nautical miles. Radar rounds the value up and limits it to 1 through 300. Set `localOnly` to `true` to omit remote-only targets. The browser sends this message when its view changes and after it reconnects.
 
-While WebSocket clients are connected, Radar polls the ADSB.lol feeder re-api every 15 seconds after success. If a response includes `Retry-After`, Radar follows the server's requested wait. Without a valid header, Radar applies exponential backoff with a five-minute limit. Each browser sends its screen radius. The backend queries to the largest connected radius, capped at 300 nautical miles. Polling stops when all clients disconnect.
+While clients request remote aircraft, Radar polls the ADSB.lol re-api every 15 seconds after success by default. Set `ADSBLOL_POLL_INTERVAL_MS` to change the interval. Set `ADSBLOL_REMOTE=false` to disable these requests.
+
+If a response includes `Retry-After`, Radar follows the server's requested wait. Without a valid header, Radar applies exponential backoff with a five-minute limit.
+
+Each browser sends its screen radius. The backend queries to the largest connected radius, capped at 300 nautical miles. Polling stops when all clients disconnect.
 
 Remote aircraft are combined with local readsb reports by ICAO address. When both sources report a target, readsb fields replace remote fields. ADSB.lol re-api supplies type codes and callsigns. Radar requests route data only when a remote record lacks a departure or arrival airport code. Local targets are green, remote-only targets are amber, and both sources use bright red for emergency aircraft. Targets fade with age and remote-only targets expire when reports stop.
 
@@ -92,11 +96,11 @@ The 3D view uses Three.js. When WebGL cannot start, Radar uses 2D Canvas. Both v
 
 On desktop, move the pointer while holding the left button to turn the view. Hold the right button to pan. Use the scroll wheel to zoom. On mobile, keep home centered. Pinch to zoom and twist two fingers to turn. Panning is disabled on mobile.
 
-The compass shows the current heading. Click it or tap Home to restore the configured default heading and range. Use `Enter` or `Space` when the compass has focus. The compass shows N, S, E, and W. Its center shows a three-digit heading from `000` to `359`.
+The compass shows the current heading. Click the compass or use the Home key to restore the configured default heading and range. Use `Enter` or `Space` when the compass has focus. The compass shows N, S, E, and W. Its center shows a three-digit heading from `000` to `359`.
 
 On mobile, select FOLLOW PHONE to align the radar with the device compass. Select it again to stop tracking. The browser may request sensor permission after the tap. Use HTTPS outside localhost. The radar shows a status when sensor access is unavailable or denied. Manual control remains available when tracking is off.
 
-Use the Up and Down arrow keys to change range. Use the Left and Right arrow keys to turn the radar by 15 degrees. Do not use these keys when an editable field has focus.
+Use the Up and Down arrow keys to change range. Use the Left and Right arrow keys to turn the radar by 15 degrees. In the 3D view, use Ctrl with Up or Down to tilt the camera. Do not use these keys when an editable field has focus.
 
 Use W to show or hide muted lake and ocean outlines. The browser requests vector tiles from OpenFreeMap. It does not use a Radar server proxy or save tiles to disk. Map data attribution appears at lower left.
 
@@ -115,7 +119,11 @@ When flight strips are hidden, the radar fills the viewport and route lookups fo
 
 ## Airport and procedure layers
 
-The browser requests reference data inside the current view and keeps results in browser memory. Both views request only new distance bands as they expand. The 3D view uses frustum intersections with ground and terminal airspace heights to set query limits. Reference requests stop at 300 nautical miles. Cached airspace meshes outside the current view are hidden. Overlay points behind the camera are skipped.
+The browser requests reference data inside the current view and keeps results in browser memory. If a request fails, the browser retries with increasing delays. Closing the dashboard stops retries.
+
+Both views request only new distance bands as they expand. The 3D view uses frustum intersections with ground and terminal airspace heights to set query limits. Reference requests stop at 300 nautical miles.
+
+Cached airspace meshes outside the current view are hidden. Overlay points behind the camera are skipped.
 
 Airport markers use pale gray. Labels sit above the markers. VOR symbols and labels use blue. Runway guides use dark gray dotted lines.
 

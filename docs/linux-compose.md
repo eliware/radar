@@ -57,7 +57,7 @@ Copy `.env.example` to `.env`. Set `READSB_DEVICE` and `UAT_SDR_DEVICE` to the r
 
 Use `uuidgen` to create UUID values, then keep them stable. Set `ADSBX_SITENAME` to label your receiver. See [Runtime configuration](configuration.md) for all variables.
 
-The default Compose stack starts six containers: `dump978`, `readsb`, `radar`, `piaware`, `adsblol`, and `fr24`. The `adsblol` container handles both destinations. Set `FR24_UAT_KEY` only after Flightradar24 issues a UAT key.
+The default Compose stack starts six containers: `dump978`, `readsb`, `radar`, `piaware`, `adsblol`, and `fr24`. The `adsblol` container handles both destinations. Deployment removes the former standalone `adsbx` container as an orphan. Set `FR24_UAT_KEY` only after Flightradar24 issues a UAT key.
 
 ## Verify and revert feeder changes
 
@@ -73,7 +73,7 @@ Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the h
 
 ## Build and check
 
-Use Node.js 26 or later for repository development. From `/opt/radar`, install the locked dependencies and run the project checks:
+Use Node.js 26 or later for repository development. From the repository root, install the locked dependencies and run the project checks:
 
 ```sh
 npm ci
