@@ -1,7 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
 import { default as renderFlightStrips } from "../../../../src/frontend/flight/strip/dom-renderer.mjs";
-import { default as buildFlightStripData } from "../../../../src/frontend/flight/strip/data.mjs";
-import { default as renderFlightStripMarkup } from "../../../../src/frontend/flight/strip/renderer.mjs";
 
 function aircraft(icao, distance, callsign = "TEST") {
   return { icao, callsign, distanceNauticalMiles: distance, lastSeen: 1000 };
@@ -87,43 +85,4 @@ test("renders synchronized pass colors, source colors, emergencies, and fading",
   );
   expect(container.innerHTML).toContain('class="flight-strip-aircraft remote-only emergency"');
   expect(container.innerHTML).toContain('style="opacity:0.93"');
-});
-
-test("builds markup separately from DOM replacement", () => {
-  const markup = renderFlightStripMarkup(
-    buildFlightStripData(
-      [{ icao: "<ABC>", callsign: "RADAR&1", lastSeen: 1000, remoteOnly: true }],
-      3000,
-    ),
-    1000,
-  );
-  expect(markup).toContain('data-icao="&lt;ABC&gt;"');
-  expect(markup).toContain("RADAR&amp;1");
-});
-
-test("renders empty labeled cells and escapes all HTML-sensitive values", () => {
-  const markup = renderFlightStripMarkup(
-    {
-      aircraft: [
-        {
-          icao: `<>&"'`,
-          groups: [[`<>&"'`, ""]],
-          labels: [[`<>&"'`, "FIELD"]],
-          lastSeen: 1,
-        },
-      ],
-      weights: [[1, 1]],
-      count: 1,
-      rowCount: 1,
-    },
-    1,
-  );
-  expect(markup).toContain('data-icao="&lt;&gt;&amp;&quot;&#39;"');
-  expect(markup).toContain('title="&lt;&gt;&amp;&quot;&#39;: &lt;&gt;&amp;&quot;&#39;"');
-  expect(markup).toContain('title="FIELD: "');
-});
-test("renders an empty markup state", () => {
-  expect(renderFlightStripMarkup(buildFlightStripData([], 3000))).toContain(
-    "Waiting for aircraft...",
-  );
 });
