@@ -2,6 +2,10 @@
 
 ## 20.1.0 — 2026-12-17
 
+### Fixed
+
+- Include nearby reference data across the international date line.
+
 ### Changed
 
 - Update the shared Eliware runtime and test packages to 20.1.0.
