@@ -1,6 +1,6 @@
 {
   "name": "@eliware/radar",
-  "version": "19.2.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Displays decoded aircraft data and aviation reference layers in a web application with HTTP and WebSocket interfaces.",
   "keywords": [
@@ -42,7 +42,7 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.2.0",
+    "@eliware/common": "^20.1.0",
     "@fastify/websocket": "^11.3.8",
     "@mapbox/vector-tile": "^3.0.0",
     "dotenv": "^18.0.10",
@@ -56,7 +56,7 @@
     "webpack-cli": "^7.3.3"
   },
   "devDependencies": {
-    "@eliware/test": "^19.2.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "testEnvironment": "node",

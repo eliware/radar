@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-17
+
+### Changed
+
+- Update the shared Eliware runtime and test packages to 20.1.0.
+- Update Webpack to 5.114.0.
+
 ## 19.2.0 — 2026-12-17
 
 ### Added
