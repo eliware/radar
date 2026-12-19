@@ -10,6 +10,10 @@ The server listens on `0.0.0.0` and uses TCP port `3070` by default. Open `http:
 
 Set runtime options in `.env` or the process environment. See [Configuration](configuration.md) for defaults, accepted values, and validation rules. Radar has no authentication or built-in TLS. Limit access to a trusted network, and use an HTTPS proxy when phone compass access needs TLS.
 
+## Startup errors
+
+If the web server cannot start, check which process uses `PORT`. Set an available port in `.env`. Start Radar again. Radar closes receiver connections when the web server fails to start.
+
 ## HTTP routes
 
 | Method and path                | Response                                                                                                                                                                                  |

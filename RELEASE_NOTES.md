@@ -2,6 +2,10 @@
 
 ## 21.0.0 — 2026-12-19
 
+### Fixed
+
+- Close receiver connections when the web server cannot start.
+
 ### Changed
 
 - Update the shared Eliware packages to 21.0.0.
