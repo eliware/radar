@@ -148,3 +148,24 @@ test("passes disabled ADSB.lol remote lookups to the remote source", async () =>
     expect.objectContaining({ enabled: false }),
   );
 });
+
+test("closes resources when the web listener fails", async () => {
+  const deps = dependencies();
+  const failure = new Error("port unavailable");
+  deps.app.listen.mockRejectedValue(failure);
+  await expect(startWebApplication(deps.values)).rejects.toBe(failure);
+  expect(deps.mergedFeed.close).toHaveBeenCalledTimes(1);
+  expect(deps.enrichedFeed.close).toHaveBeenCalledTimes(1);
+  expect(deps.feed.close).toHaveBeenCalledTimes(1);
+  expect(deps.app.close).toHaveBeenCalledTimes(1);
+});
+
+test("closes resources when the web server cannot start", async () => {
+  const deps = dependencies();
+  const failure = new Error("server unavailable");
+  deps.values.createRadarServer.mockRejectedValue(failure);
+  await expect(startWebApplication(deps.values)).rejects.toBe(failure);
+  expect(deps.mergedFeed.close).toHaveBeenCalledTimes(1);
+  expect(deps.enrichedFeed.close).toHaveBeenCalledTimes(1);
+  expect(deps.feed.close).toHaveBeenCalledTimes(1);
+});

@@ -37,21 +37,35 @@ async function startWebApplication(dependencies) {
   const mergedFeed = dependencies.createMergedAircraftFeed(enrichedFeed, remoteSource, {
     defaultRangeNm: radarViewSettings.defaultRangeNm,
   });
-  const app = await dependencies.createRadarServer({
-    feed: mergedFeed,
-    location,
-    elevationFeet,
-    ...radarViewSettings,
-    airportDatabase,
-    metarLookup,
-  });
+  const app = await dependencies
+    .createRadarServer({
+      feed: mergedFeed,
+      location,
+      elevationFeet,
+      ...radarViewSettings,
+      airportDatabase,
+      metarLookup,
+    })
+    .catch(async (error) => {
+      await Promise.allSettled(
+        [mergedFeed, enrichedFeed, feed, airportDatabase].map(async (resource) =>
+          resource?.close(),
+        ),
+      );
+      throw error;
+    });
   const shutdown = registerApplicationShutdown({
     app,
     resources: [mergedFeed, enrichedFeed, feed],
     log,
     registerSignals: dependencies.registerSignals,
   });
-  await app.listen({ host: "0.0.0.0", port });
+  try {
+    await app.listen({ host: "0.0.0.0", port });
+  } catch (error) {
+    await shutdown();
+    throw error;
+  }
   log.info(`Web application listening at TCP endpoint ${port}`);
   return { app, feed: mergedFeed, shutdown };
 }
