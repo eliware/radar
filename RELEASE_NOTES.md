@@ -1,5 +1,12 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update the shared Eliware packages to 21.0.0.
+- Update Lighthouse and Webpack.
+
 ## 20.1.0 — 2026-12-17
 
 ### Fixed
