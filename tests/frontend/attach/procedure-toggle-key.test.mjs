@@ -5,7 +5,7 @@ function event(key, extra = {}) {
   return { key, target: {}, preventDefault: jest.fn(), ...extra };
 }
 
-test("toggles SIDs with D and STARs with S outside editable elements", () => {
+test("toggles SIDs and STARs with S outside editable elements", () => {
   let listener;
   const documentRef = {
     addEventListener: jest.fn((type, callback) => {
@@ -18,19 +18,16 @@ test("toggles SIDs with D and STARs with S outside editable elements", () => {
   const detach = attachProcedureToggleKey(documentRef, toggleSid, toggleStar);
   for (const value of [
     event("x"),
-    event("d", { ctrlKey: true }),
-    event("D", { target: { tagName: "INPUT" } }),
+    event("s", { ctrlKey: true }),
+    event("S", { target: { tagName: "INPUT" } }),
     event("s", { target: { isContentEditable: true } }),
   ])
     listener(value);
-  const accepted = event("D");
+  const accepted = event("S");
   listener(accepted);
-  const acceptedStar = event("S");
-  listener(acceptedStar);
   expect(toggleSid).toHaveBeenCalledTimes(1);
   expect(toggleStar).toHaveBeenCalledTimes(1);
   expect(accepted.preventDefault).toHaveBeenCalledTimes(1);
-  expect(acceptedStar.preventDefault).toHaveBeenCalledTimes(1);
   detach();
   expect(documentRef.removeEventListener).toHaveBeenCalledWith("keydown", listener);
 });

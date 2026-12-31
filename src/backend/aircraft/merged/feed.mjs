@@ -37,6 +37,7 @@ function createMergedAircraftFeed(
       clients.connect(key, send);
       remoteSource.connectClient(key);
       snapshots.start();
+      publishSnapshots();
       let active = true;
       return () => {
         if (!active) return false;

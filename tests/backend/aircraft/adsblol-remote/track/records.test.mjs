@@ -26,6 +26,14 @@ test("expires stale records and clears the record map", () => {
   expect(records.list()).toEqual([]);
 });
 
+test("expires a record at the exact timeout boundary", () => {
+  let now = 10_000;
+  const records = createAdsbLolTrackRecords({ clock: () => now });
+  records.set("ABC123", { lastSeen: now });
+  now += 120_000;
+  expect(records.list()).toEqual([]);
+});
+
 test("prunes an expired record when a later poll adds a different aircraft", () => {
   let now = 10_000;
   const records = createAdsbLolTrackRecords({ clock: () => now });

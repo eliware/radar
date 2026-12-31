@@ -65,3 +65,19 @@ test("propagates an app close failure after resources are closed", async () => {
   await expect(shutdown()).rejects.toBe(failure);
   expect(resource.close).toHaveBeenCalledTimes(1);
 });
+
+test("retries cleanup after a failed shutdown", async () => {
+  const failure = new Error("temporary close failure");
+  const resource = { close: jest.fn().mockRejectedValueOnce(failure) };
+  const app = { close: jest.fn() };
+  const shutdown = registerApplicationShutdown({
+    app,
+    resources: [resource],
+    log: { info: jest.fn() },
+    registerSignals: jest.fn(),
+  });
+  await expect(shutdown()).rejects.toBe(failure);
+  await expect(shutdown()).resolves.toBeUndefined();
+  expect(resource.close).toHaveBeenCalledTimes(2);
+  expect(app.close).toHaveBeenCalledTimes(2);
+});

@@ -42,7 +42,7 @@ Run `npm run build`, then run `node bin/radar.mjs`. Open `http://localhost:3070`
 
 ## Development
 
-Read [AGENTS.md](AGENTS.md) before changing files. Use [specifications](specs/README.md) and keep the owning guide current.
+Read [AGENTS.md](AGENTS.md) before changing files. Add a same-path `.test.mjs` file for each `src/` `.mjs` file. Use [specifications](specs/README.md) and keep the owning guide current.
 
 ## Testing
 

@@ -5,7 +5,7 @@ function createAdsbLolTrackRecords({ clock = Date.now } = {}) {
   function list() {
     const now = clock();
     for (const [icao, item] of records) {
-      if (now - item.lastSeen > AIRCRAFT_MAX_AGE_MS) records.delete(icao);
+      if (now - item.lastSeen >= AIRCRAFT_MAX_AGE_MS) records.delete(icao);
     }
     return [...records.values()];
   }

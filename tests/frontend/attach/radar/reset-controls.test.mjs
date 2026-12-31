@@ -22,19 +22,20 @@ function setup() {
   };
 }
 
-test("resets with Home, compass click, and accessible compass keys", () => {
+test("resets with Home, R, compass click, and accessible compass keys", () => {
   const state = setup();
   const view = { reset: jest.fn() };
   const preventDefault = jest.fn();
   const detach = attachRadarResetControls(state.documentRef, view);
 
   state.sendKey({ key: "Home", preventDefault });
+  state.sendKey({ key: "r", preventDefault });
   state.clickCompass();
   state.sendCompassKey({ key: "Enter", preventDefault });
   state.sendCompassKey({ key: " ", preventDefault });
 
-  expect(view.reset).toHaveBeenCalledTimes(4);
-  expect(preventDefault).toHaveBeenCalledTimes(3);
+  expect(view.reset).toHaveBeenCalledTimes(5);
+  expect(preventDefault).toHaveBeenCalledTimes(4);
   detach();
   expect(state.documentRef.removeEventListener).toHaveBeenCalledWith(
     "keydown",
@@ -52,7 +53,8 @@ test("ignores other keys, modifiers, and editable targets", () => {
   for (const event of [
     {},
     { key: "x" },
-    { key: "r" },
+    { key: "d" },
+    { key: "R", altKey: true },
     { key: "Home", altKey: true },
     { key: "Home", ctrlKey: true },
     { key: "Home", metaKey: true },

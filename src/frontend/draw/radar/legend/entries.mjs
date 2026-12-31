@@ -9,7 +9,7 @@ const ENTRIES = [
   ["dash", "E ERCL", "extension", "extensionsVisible", "e"],
   ["dash", "B BASE", "extension", "baseLegsVisible", "b"],
   ["dash", "I ILS", "ils", "ilsVisible", "i"],
-  ["dash", "D SID", "sid", "sidVisible", "d"],
+  ["dash", "S SID", "sid", "sidVisible", "s"],
   ["dash", "S STAR", "star", "starVisible", "s"],
   ["dash", "Q RNAV", "airwayQ", "airwayQVisible", "q"],
   ["dash", "J JET", "airwayJ", "airwayJVisible", "j"],

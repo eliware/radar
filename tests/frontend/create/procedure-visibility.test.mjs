@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import { default as createProcedureVisibility } from "../../../src/frontend/create/procedure-visibility.mjs";
 
-test("starts visible and toggles SID and STAR visibility independently", () => {
+test("starts visible and toggles SID and STAR visibility together with S", () => {
   let listener;
   const documentRef = {
     addEventListener: (_type, callback) => {
@@ -13,9 +13,10 @@ test("starts visible and toggles SID and STAR visibility independently", () => {
   expect(visibility.isSidVisible()).toBe(true);
   expect(visibility.isStarVisible()).toBe(true);
   listener({ key: "d", target: {}, preventDefault() {} });
-  expect(visibility.isSidVisible()).toBe(false);
+  expect(visibility.isSidVisible()).toBe(true);
   expect(visibility.isStarVisible()).toBe(true);
   listener({ key: "s", target: {}, preventDefault() {} });
+  expect(visibility.isSidVisible()).toBe(false);
   expect(visibility.isStarVisible()).toBe(false);
   visibility.setSidVisible(1);
   expect(visibility.isSidVisible()).toBe(true);

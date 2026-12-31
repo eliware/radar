@@ -61,7 +61,7 @@ test("deduplicates ICAO records and gives local fields precedence", () => {
   expect(feed.isReady()).toBe(true);
 });
 
-test("sends one filtered snapshot per second without event-driven broadcasts", () => {
+test("sends an immediate filtered snapshot and then one snapshot per second", () => {
   const state = setup();
   const near = jest.fn();
   const far = jest.fn();
@@ -72,7 +72,14 @@ test("sends one filtered snapshot per second without event-driven broadcasts", (
   state.local([{ icao: "ABC123", distanceNauticalMiles: 4, altitudeFeet: 13000 }]);
   state.onLocal({ icao: "ABC123", distanceNauticalMiles: 4, altitudeFeet: 13000 });
   state.onRemote();
-  expect(near).not.toHaveBeenCalled();
+  expect(near).toHaveBeenCalledTimes(2);
+  expect(near.mock.calls[0][0]).toEqual(
+    expect.objectContaining({
+      event: "aircraft-snapshot",
+      localFurthestDistanceNm: 4,
+      aircraft: [expect.objectContaining({ icao: "ABC123", altitudeFeet: 12000 })],
+    }),
+  );
   state.tick();
   expect(near).toHaveBeenCalledWith(
     expect.objectContaining({
@@ -81,7 +88,9 @@ test("sends one filtered snapshot per second without event-driven broadcasts", (
       aircraft: [expect.objectContaining({ icao: "ABC123", altitudeFeet: 13000 })],
     }),
   );
-  expect(far.mock.calls[0][0].aircraft).toHaveLength(2);
+  expect(far).toHaveBeenCalledTimes(2);
+  expect(far.mock.calls[0][0].aircraft).toHaveLength(1);
+  expect(far.mock.calls[1][0].aircraft).toHaveLength(2);
   expect(state.remoteSource.connectClient).toHaveBeenCalledWith("near");
   expect(state.remoteSource.setClientRadius).toHaveBeenCalledWith("near", 5);
   stopNear();

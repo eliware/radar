@@ -31,7 +31,7 @@ function createAdsbLolPoller({
         retryPolicy.recordFailure();
         retryDelayMs = retryPolicy.delay();
         if (Number.isFinite(error?.retryAfterMs) && error.retryAfterMs >= 0) {
-          retryDelayMs = error.retryAfterMs;
+          retryDelayMs = Math.min(maxBackoffMs, error.retryAfterMs);
         }
         onError(error);
       }

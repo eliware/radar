@@ -18,7 +18,10 @@ function registerApplicationShutdown({ app, resources, log, registerSignals }) {
       }
       if (failure) throw failure;
       log.info("Web application stopped");
-    })();
+    })().catch((error) => {
+      shutdownPromise = undefined;
+      throw error;
+    });
     return shutdownPromise;
   };
   registerSignals({ log, shutdownHook: shutdown });

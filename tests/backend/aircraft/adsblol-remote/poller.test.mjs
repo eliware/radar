@@ -48,6 +48,15 @@ test("schedules the server-supplied Retry-After delay", async () => {
   state.poller.close();
 });
 
+test("caps the server Retry-After delay at the configured maximum", async () => {
+  const error = Object.assign(new Error("429"), { retryAfterMs: 900_000 });
+  const state = setup({ poll: jest.fn().mockRejectedValue(error), maxBackoffMs: 300_000 });
+  state.poller.start();
+  await tick(state);
+  expect([...state.timers.values()][0].delay).toBe(300_000);
+  state.poller.close();
+});
+
 test("passes a validity check to the active polling request", async () => {
   let isCurrent;
   const state = setup({ poll: jest.fn((check) => (isCurrent = check)) });
