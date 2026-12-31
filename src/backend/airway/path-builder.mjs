@@ -1,11 +1,10 @@
-import { default as distanceNauticalMiles } from "../../shared/distance-nautical-miles.mjs";
+import { default as createAirwayPoint } from "./point.mjs";
 
 function buildAirways(rows, location) {
   const groups = new Map();
-  const cosine = Math.cos((location.latitude * Math.PI) / 180);
   for (const row of rows) {
     const key = `${row.name}:${row.location}:${row.regulatory}`;
-    const point = pointAtHome(row, location, cosine);
+    const point = createAirwayPoint(row, location);
     const group = groups.get(key) ?? { paths: [], current: null, previous: null };
     if (!point) flush(group);
     else if (
@@ -27,20 +26,6 @@ function buildAirways(rows, location) {
     groups.set(key, group);
   }
   return [...groups.values()].flatMap((group) => (flush(group), group.paths));
-}
-
-function pointAtHome(row, location, cosine) {
-  if (!Number.isFinite(row.latitude) || !Number.isFinite(row.longitude)) return null;
-  const x = (row.longitude - location.longitude) * 60 * cosine;
-  const z = -(row.latitude - location.latitude) * 60;
-  return {
-    fix: row.fix,
-    latitude: row.latitude,
-    longitude: row.longitude,
-    x,
-    z,
-    rangeNm: distanceNauticalMiles(location, row),
-  };
 }
 
 function flush(group) {

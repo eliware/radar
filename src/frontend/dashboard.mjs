@@ -6,6 +6,7 @@ import { default as runDashboardStartup } from "./dashboard/startup.mjs";
 import { default as createDashboardViewport } from "./dashboard/viewport.mjs";
 import { default as readJson } from "./read-json.mjs";
 import { default as createDashboardDisplaySetup } from "./dashboard/display-setup.mjs";
+import { default as setDashboardRadarMode } from "./dashboard/mode.mjs";
 async function startDashboard({
   document,
   fetchData,
@@ -35,8 +36,7 @@ async function startDashboard({
       elevationFeet: config.elevationFeet,
       defaultRangeNm: config.defaultRangeNm,
       defaultRotationDegrees: config.defaultRotationDegrees,
-      onMode: (mode) =>
-        document.querySelector("[data-metar]").setAttribute("data-radar-mode", mode),
+      onMode: (mode) => setDashboardRadarMode(document, mode),
     });
     resources.scene = scene;
     Object.assign(resources, attachDashboardCompassControls(document, windowRef, scene));

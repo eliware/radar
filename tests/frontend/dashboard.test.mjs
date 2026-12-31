@@ -30,6 +30,7 @@ function makeDocument(protocol = "https:") {
   return {
     compass,
     strips,
+    metarDisplay,
     location: { protocol, host: "localhost:3070" },
     addEventListener: jest.fn((name, callback) => keyListeners.get(name).push(callback)),
     removeEventListener: jest.fn(),
@@ -86,6 +87,7 @@ test("starts the secure live view and cleans up dashboard resources", async () =
     createScene,
   });
   expect(result).toEqual(expect.objectContaining({ scene, socket }));
+  expect(document.metarDisplay.dataset.radarMode).toBe("2D");
   expect(socket.url).toBe("wss://localhost:3070/ws");
   expect(fetchData).not.toHaveBeenCalledWith("/api/aircraft");
   expect(scene.onViewChange).toHaveBeenCalled();
