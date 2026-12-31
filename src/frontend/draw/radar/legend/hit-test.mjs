@@ -1,4 +1,4 @@
-import { default as radarLegendLayout } from "./entries.mjs";
+import { default as radarLegendLayout } from "./layout.mjs";
 
 function findRadarLegendToggle(width, height, x, y, topInset = 0) {
   return radarLegendLayout(width, height, topInset).find(

@@ -28,6 +28,10 @@ test("constructs renderer resources for dashboard composition", () => {
       location,
       radarCamera: mocks.radarCamera,
       renderer: mocks.renderer,
+      isConnected: expect.any(Function),
+      isAutoZoom: expect.any(Function),
+      layers: expect.any(Object),
+      water: expect.any(Object),
     }),
   );
 });

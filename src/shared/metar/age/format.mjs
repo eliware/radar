@@ -1,4 +1,4 @@
-import { default as getMetarAgeMinutes } from "./age.mjs";
+import { default as getMetarAgeMinutes } from "./calculation.mjs";
 
 function formatMetarAge(observed, now = new Date()) {
   const ageMinutes = getMetarAgeMinutes(observed, now);

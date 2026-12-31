@@ -16,6 +16,7 @@ import { default as createAircraftRadarCamera } from "../../create/aircraft/rada
 import { default as createRadarConnectionState } from "../../create/radar/connection-state.mjs";
 import { default as createOrbitRadarState } from "../../create/orbit-radar-state.mjs";
 import { default as disposeAircraftSceneResources } from "./dispose.mjs";
+import { default as createAircraftSceneDashboardOptions } from "./dashboard/options.mjs";
 
 function createAircraftSceneResources({
   container,
@@ -81,7 +82,7 @@ function createAircraftSceneResources({
     airspace,
     radar,
     orbit: createOrbitRadarState(controls, radar.radarCamera),
-    dashboardOptions: {
+    dashboardOptions: createAircraftSceneDashboardOptions({
       THREE,
       camera,
       controls,
@@ -101,7 +102,7 @@ function createAircraftSceneResources({
       isAutoZoom: radar.isAutoZoom,
       layers,
       water,
-    },
+    }),
     destroy(workflow) {
       disposeAircraftSceneResources({
         workflow,

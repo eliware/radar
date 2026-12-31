@@ -6,17 +6,17 @@ const viewport = { visibleRadiusNm: jest.fn() };
 const createAircraftSceneWorkflow = jest.fn(() => workflow);
 const createRadarViewport = jest.fn(() => viewport);
 const createRadarReferenceStore = jest.fn(() => references);
-jest.unstable_mockModule("../../../../src/frontend/create/aircraft/scene-workflow.mjs", () => ({
+jest.unstable_mockModule("../../../../../src/frontend/create/aircraft/scene-workflow.mjs", () => ({
   default: createAircraftSceneWorkflow,
 }));
-jest.unstable_mockModule("../../../../src/frontend/radar/viewport/create/viewport.mjs", () => ({
+jest.unstable_mockModule("../../../../../src/frontend/radar/viewport/create/viewport.mjs", () => ({
   default: createRadarViewport,
 }));
-jest.unstable_mockModule("../../../../src/frontend/radar/reference/store.mjs", () => ({
+jest.unstable_mockModule("../../../../../src/frontend/radar/reference/store.mjs", () => ({
   default: createRadarReferenceStore,
 }));
 const { default: createAircraftSceneDashboardBindings } =
-  await import("../../../../src/frontend/aircraft/scene/dashboard-bindings.mjs");
+  await import("../../../../../src/frontend/aircraft/scene/dashboard/bindings.mjs");
 
 test("binds scene workflow, references, and viewport for dashboard use", () => {
   const options = {

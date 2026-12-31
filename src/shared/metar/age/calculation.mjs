@@ -1,4 +1,4 @@
-import { default as selectMetarObservationDate } from "./observation-date.mjs";
+import { default as selectMetarObservationDate } from "../observation-date.mjs";
 
 function getMetarAgeMinutes(observed, now = new Date()) {
   const match = String(observed ?? "").match(/^(\d{1,2}) (\d{2}):(\d{2})Z$/);

@@ -1,4 +1,4 @@
-import { default as createAircraftSceneDashboardBindings } from "./dashboard-bindings.mjs";
+import { default as createAircraftSceneDashboardBindings } from "./dashboard/bindings.mjs";
 import { default as createAircraftSceneResources } from "./resources.mjs";
 
 function createAircraftSceneSetup(options) {

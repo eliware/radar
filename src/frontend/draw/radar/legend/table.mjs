@@ -1,4 +1,4 @@
-import { default as radarLegendLayout } from "./entries.mjs";
+import { default as radarLegendLayout } from "./layout.mjs";
 import { default as drawRadarLegendSymbol } from "./symbol.mjs";
 import { default as resolveRadarLegendColor } from "./colors.mjs";
 
