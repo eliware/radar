@@ -1,11 +1,11 @@
 import { MAX_RADAR_RANGE } from "../radar/range.mjs";
 import { default as drawAirwayFixes } from "./airway-fixes.mjs";
-import { default as selectCanvasLabelSize } from "./label-size.mjs";
+import { default as setAirwayLabelFont } from "./airway/labels.mjs";
 const COLORS = { Q: "#31534d", J: "#54394b", V: "#4f4d32" };
 
 function drawAirways(context, airways, project, visibility) {
   context.save();
-  context.font = `${selectCanvasLabelSize(context, 10)}px Consolas, "Courier New", monospace`;
+  setAirwayLabelFont(context);
   context.textAlign = "center";
   for (const airway of airways.values()) {
     const color = COLORS[airway.type];
