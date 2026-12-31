@@ -1,10 +1,10 @@
-# Linux Compose deployment
+# Enterprise Linux Compose deployment
 
-This guide runs Radar and readsb together on Linux with RTL-SDR receivers. Docker Compose builds Radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. Radar listens on host TCP port `3070`.
+This guide runs Radar and readsb together on Enterprise Linux with RTL-SDR receivers. Docker Compose builds Radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. Radar listens on host TCP port `3070`.
 
 ## Requirements
 
-- Linux with Docker Engine and the Docker Compose plugin.
+- Enterprise Linux with Docker Engine and the Docker Compose plugin.
 - Node is not required on the host to run the Compose deployment.
 - Two RTL-SDR receivers connected to the host. Use one for 1090 MHz and the second for UAT at 978 MHz.
 - An antenna and received aircraft are not required for the containers to report healthy status.
@@ -18,7 +18,7 @@ The Ultrafeeder container reads readsb Beast data at private TCP endpoint `30005
 
 Radar and both feeders use these location values. Set `ADSBX_SITENAME` to name the ADSBExchange MLAT receiver. Use letters, numbers, underscores, or hyphens. Create a stable `ADSBX_UUID` with `uuidgen` to identify the receiver.
 
-The Radar image uses Eliware's CentOS 10 Node.js 26 base. The readsb container uses `ghcr.io/wiedehopf/readsb:latest`. Compose checks GHCR for that `latest` tag when you run `docker compose up`.
+The Radar image uses eliware's CentOS 10 Node.js 26 base. The readsb container uses `ghcr.io/wiedehopf/readsb:latest`. Compose checks GHCR for that `latest` tag when you run `docker compose up`.
 
 The FlightAware PiAware container reads Beast data at private TCP endpoint `30005` and raw UAT from dump978 at `30978`. It receives data through network connections and does not access the receiver hardware. Its assigned `PIAWARE_FEEDER_ID` is in `.env`, keeping the site identity stable. Claim the receiver through FlightAware. Set its location and antenna altitude on the FlightAware stats page.
 

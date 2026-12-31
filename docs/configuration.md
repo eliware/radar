@@ -29,7 +29,7 @@ The web app validates ports, location values, elevation, radar defaults, and the
 
 ## Feeder settings for Docker Compose
 
-Docker Compose uses these values for feeder containers. `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` above are required by the default feeder stack. The web app uses `ADSBLOL_API_KEY` for remote aircraft requests. See [Linux Compose deployment](linux-compose.md).
+Docker Compose uses these values for feeder containers. `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` above are required by the default feeder stack. The web app uses `ADSBLOL_API_KEY` for remote aircraft requests. See [Enterprise Linux Compose deployment](linux-compose.md).
 
 | Variable            | Default     | Required                           | Meaning                                                                         |
 | ------------------- | ----------- | ---------------------------------- | ------------------------------------------------------------------------------- |

@@ -6,7 +6,7 @@ Radar provides a web dashboard, HTTP API, and WebSocket connection. The server r
 
 Use Node.js 26 or later. Run `git lfs install` and `git lfs pull` to retrieve the NASR database. From the repository root, run `npm ci`, then `npm run build`. Run `node bin/radar.mjs` to start the server.
 
-The server listens on `0.0.0.0` and uses TCP port `3070` by default. Open `http://localhost:3070` on the server computer. On Windows, use `ipconfig` to find its Wi-Fi address. Open `http://<computer-ip>:3070` on a device on the same network. Push `Ctrl+C` to stop the server.
+The server listens on `0.0.0.0` and uses TCP port `3070` by default. Open `http://localhost:3070` on the server computer. Find its Wi-Fi address and open `http://<computer-ip>:3070` on a device on the same network. Use `Ctrl+C` to stop the server.
 
 Set runtime options in `.env` or the process environment. See [Configuration](configuration.md) for defaults, accepted values, and validation rules. Radar has no authentication or built-in TLS. Limit access to a trusted network, and use an HTTPS proxy when phone compass access needs TLS.
 
@@ -149,9 +149,9 @@ Set `METAR_STATIONS` to a comma-separated list of ICAO airport codes. The defaul
 
 ## Check app health
 
-Run `curl.exe http://127.0.0.1:3070/health` to check server status. Run `curl.exe http://127.0.0.1:3070/api/aircraft` to read current aircraft.
+Run `curl http://127.0.0.1:3070/health` to check server status. Run `curl http://127.0.0.1:3070/api/aircraft` to read current aircraft.
 
-Run `curl.exe "http://127.0.0.1:3070/api/airports?minRangeNm=0&maxRangeNm=20"` to read nearby airports. Use the same range values with `/api/navaids`, `/api/airspace-boundaries`, `/api/ils`, or `/api/procedures`.
+Run `curl "http://127.0.0.1:3070/api/airports?minRangeNm=0&maxRangeNm=20"` to read nearby airports. Use the same range values with `/api/navaids`, `/api/airspace-boundaries`, `/api/ils`, or `/api/procedures`.
 
 Connect a WebSocket client to `ws://127.0.0.1:3070/ws` to read live updates.
 

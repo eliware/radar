@@ -50,7 +50,7 @@ Run focused tests first during development. Run `npm test -- tests/shared/sbs-me
 
 ## Troubleshooting
 
-Check the [web guide](docs/web-api.md), [configuration guide](docs/configuration.md), or [Compose guide](docs/linux-compose.md) for common setup problems.
+Check the [web guide](docs/web-api.md), [configuration guide](docs/configuration.md), or [Enterprise Linux Compose guide](docs/linux-compose.md) for common setup problems.
 
 ## Security
 
@@ -78,7 +78,7 @@ Run `npm run build` to create `dist/client.js` and split chunks under `dist/chun
 
 ## Deployment
 
-Deploy with [Docker Compose](docs/linux-compose.md). Use the [Windows task guides](docs/README.md#guides) for scheduled startup.
+Deploy on Enterprise Linux with [Docker Compose](docs/linux-compose.md).
 
 ## Support
 
@@ -98,4 +98,4 @@ For help, questions, or to chat with the author and community, visit:
 
 ## License
 
-[MIT © Eliware](LICENSE)
+[MIT © eliware](LICENSE)

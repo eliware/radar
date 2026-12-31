@@ -1,5 +1,5 @@
 version: "21.0"
-description: Repository-specific guidance for the Eliware Radar.
+description: Repository-specific guidance for the eliware Radar.
 directives:
   - id: E-3070.0
     dos:

@@ -1,5 +1,16 @@
 # Release Notes
 
+## 27.0.0 — 2026-12-31
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 27.0.0.
+- Update Three.js and Webpack dependencies.
+- Store the FAA NASR database dated December 24, 2026 with Git LFS.
+- Remove the validation-only Dev deployment and keep the NAS deployment on push.
+- Send matching version-tag notices without opening an SSH connection.
+- Remove Windows task guides and platform-specific instructions for Enterprise Linux support.
+
 ## 21.0.0 — 2026-12-19
 
 ### Fixed
@@ -8,7 +19,7 @@
 
 ### Changed
 
-- Update the shared Eliware packages to 21.0.0.
+- Update the shared eliware packages to 21.0.0.
 - Update Lighthouse and Webpack.
 
 ## 20.1.0 — 2026-12-17
@@ -19,7 +30,7 @@
 
 ### Changed
 
-- Update the shared Eliware runtime and test packages to 20.1.0.
+- Update the shared eliware runtime and test packages to 20.1.0.
 - Update Webpack to 5.114.0.
 
 ## 19.2.0 — 2026-12-17
@@ -71,7 +82,7 @@
 ### Changed
 
 - Replace the locally built readsb container with `ghcr.io/wiedehopf/readsb:latest`.
-- Use Eliware's CentOS 10 Node.js 26 image for both Radar Docker stages.
+- Use eliware's CentOS 10 Node.js 26 image for both Radar Docker stages.
 - Update the package to 15.2.0 and refresh its dependency lockfile.
 - Refactor ESM modules to use one default export and split rendering, setup, and import responsibilities into focused modules.
 - Expand end-user guides for configuration, Compose deployment, HTTP and WebSocket APIs, browser assets, and screenshot checks.

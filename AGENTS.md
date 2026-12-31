@@ -2,7 +2,7 @@
 
 ## Project
 
-Maintain @eliware/radar, Eliware's web app for decoded ADS-B data.
+Maintain @eliware/radar, eliware's web app for decoded ADS-B data.
 
 ## Scope and boundaries
 
