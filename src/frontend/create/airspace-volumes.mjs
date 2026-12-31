@@ -44,13 +44,17 @@ function createAirspaceVolumes(THREE, scene, location, homeElevationFeet) {
       scene.add(lines);
       shapes.set(id, { lines, signature });
     }
-    for (const [id, shape] of shapes) shape.lines.visible = visible && visibleIds.has(id);
+    for (const [id, shape] of shapes) {
+      if (!visibleIds.has(id)) removeShape(id, shape);
+      else shape.lines.visible = visible;
+    }
   }
   function setVisible(value) {
     visible = Boolean(typeof value === "object" ? value.airportsVisible : value);
     for (const [id, shape] of shapes) shape.lines.visible = visible && visibleIds.has(id);
   }
   function removeShape(id, shape) {
+    shape.lines.visible = false;
     scene.remove(shape.lines);
     shape.lines.geometry.dispose();
     shapes.delete(id);

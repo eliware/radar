@@ -22,8 +22,10 @@ function setup(capture = false) {
 test("ignores mouse and one-finger moves, then reports pinch and twist", () => {
   const state = setup(true);
   state.send("pointermove", 99, 0, 0);
-  state.send("pointerdown", 1, 0, 0, "mouse");
-  state.send("pointerdown", 1, 0, 0);
+  const mouseDown = state.send("pointerdown", 1, 0, 0, "mouse");
+  const firstTouchDown = state.send("pointerdown", 1, 0, 0);
+  expect(mouseDown.preventDefault).not.toHaveBeenCalled();
+  expect(firstTouchDown.preventDefault).toHaveBeenCalled();
   const oneFingerMove = state.send("pointermove", 1, 10, 10);
   expect(oneFingerMove.preventDefault).toHaveBeenCalled();
   expect(state.onZoom).not.toHaveBeenCalled();

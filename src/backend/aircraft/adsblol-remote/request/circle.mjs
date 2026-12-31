@@ -11,7 +11,11 @@ async function requestAdsbLolCircle(request, location, radiusNm, apiKey, onReque
   const response = await request(`${API_ROOT}?circle=${circle}`, options);
   if (!response.ok) {
     const error = new Error(`ADSB.lol re-api returned HTTP ${response.status}.`);
-    const retryAfterMs = parseAdsbLolRetryAfter(response.headers?.get?.("retry-after"));
+    const retryAfterMs = parseAdsbLolRetryAfter(
+      response.headers?.get?.("retry-after"),
+      Date.now(),
+      response.headers?.get?.("date"),
+    );
     if (retryAfterMs !== undefined) error.retryAfterMs = retryAfterMs;
     throw error;
   }

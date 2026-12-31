@@ -40,9 +40,39 @@ test("adds a bounded airspace shell once and disposes it", () => {
   expect(shape.visible).toBe(true);
   volumes.update([elevatedAirport]);
   expect(shape.visible).toBe(false);
+  expect(shape.geometry.dispose).toHaveBeenCalledTimes(1);
+  expect(scene.remove).toHaveBeenCalledWith(shape);
   expect(scene.add.mock.calls[1][0].visible).toBe(true);
   volumes.dispose();
   expect(scene.remove).toHaveBeenCalledTimes(2);
+});
+
+test("removes shapes that leave the current airport set", () => {
+  class Geometry {
+    setAttribute = jest.fn();
+    dispose = jest.fn();
+  }
+  class Lines {
+    constructor(geometry) {
+      this.geometry = geometry;
+    }
+  }
+  const THREE = {
+    BufferGeometry: Geometry,
+    Float32BufferAttribute: class {},
+    LineSegments: Lines,
+    LineBasicMaterial: class {
+      dispose() {}
+    },
+  };
+  const scene = { add: jest.fn(), remove: jest.fn() };
+  const volumes = createAirspaceVolumes(THREE, scene, { latitude: 43, longitude: -70 }, 0);
+  volumes.update([{ faaId: "PWM", latitude: 43, longitude: -70, classD: "Y" }]);
+  const shape = scene.add.mock.calls[0][0];
+  volumes.update([]);
+  expect(scene.remove).toHaveBeenCalledWith(shape);
+  expect(shape.geometry.dispose).toHaveBeenCalledTimes(1);
+  volumes.dispose();
 });
 
 test("skips airports without airspace flags or usable positions", () => {

@@ -8,6 +8,7 @@ function attachMobileRadarGestures(element, { onZoom, onRotate }) {
   };
   const down = (event) => {
     if (event.pointerType !== "touch") return;
+    event.preventDefault();
     pointers.set(event.pointerId, point(event));
     previous = pointers.size === 2 ? measure() : null;
     element.setPointerCapture?.(event.pointerId);

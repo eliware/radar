@@ -86,12 +86,14 @@ test("uses pinch zoom on coarse pointers and clamps it to one through 300 miles"
     pointerType: "touch",
     clientX: 0,
     clientY: 0,
+    preventDefault() {},
   });
   state.element.addEventListener.mock.calls[0][1]({
     pointerId: 2,
     pointerType: "touch",
     clientX: 100,
     clientY: 0,
+    preventDefault() {},
   });
   state.element.addEventListener.mock.calls[1][1]({
     pointerId: 2,
@@ -109,12 +111,14 @@ test("uses pinch zoom on coarse pointers and clamps it to one through 300 miles"
     pointerType: "touch",
     clientX: 0,
     clientY: 0,
+    preventDefault() {},
   });
   state.element.addEventListener.mock.calls[0][1]({
     pointerId: 4,
     pointerType: "touch",
     clientX: 100,
     clientY: 0,
+    preventDefault() {},
   });
   state.element.addEventListener.mock.calls[1][1]({
     pointerId: 4,

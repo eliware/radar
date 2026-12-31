@@ -19,3 +19,11 @@ test("notifies consumers after applying route data", () => {
   expect(aircraft.get("ABC123")).toEqual({ icao: "ABC123", origin: "KBOS" });
   expect(onRouteUpdate).toHaveBeenCalledTimes(1);
 });
+
+test("ignores route results for aircraft that no longer exist", () => {
+  const aircraft = new Map();
+  const onRouteUpdate = jest.fn();
+  applyAdsbLolRouteResult(aircraft, "ABC123", { origin: "KBOS" }, onRouteUpdate);
+  expect(aircraft.has("ABC123")).toBe(false);
+  expect(onRouteUpdate).not.toHaveBeenCalled();
+});

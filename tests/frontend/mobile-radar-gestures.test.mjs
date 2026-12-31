@@ -18,8 +18,20 @@ test("locks mobile controls and rotates the scene around home", () => {
     matchMedia: () => ({ matches: true }),
   });
   expect(controls).toMatchObject({ enablePan: false, enableRotate: false, enableZoom: false });
-  listeners.get("pointerdown")({ pointerId: 1, pointerType: "touch", clientX: 0, clientY: 0 });
-  listeners.get("pointerdown")({ pointerId: 2, pointerType: "touch", clientX: 100, clientY: 0 });
+  listeners.get("pointerdown")({
+    pointerId: 1,
+    pointerType: "touch",
+    clientX: 0,
+    clientY: 0,
+    preventDefault() {},
+  });
+  listeners.get("pointerdown")({
+    pointerId: 2,
+    pointerType: "touch",
+    clientX: 100,
+    clientY: 0,
+    preventDefault() {},
+  });
   listeners.get("pointermove")({
     pointerId: 2,
     pointerType: "touch",

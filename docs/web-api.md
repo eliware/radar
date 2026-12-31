@@ -84,7 +84,7 @@ The radar is a black square, aligned to the top left. The default view is center
 
 Remote aircraft do not change auto-zoom. The range limits are 1 and 300 nautical miles.
 
-The app renders rings every nautical mile under 10 miles. It renders rings every five miles under 60 miles, every 10 miles under 150 miles, and every 25 miles at greater ranges. Bold labels mark rings at 2, 10, 20, or 50-mile intervals. Dark minor rings sit halfway between. Ring labels omit units and sit along a northwest radial, leaving an opening in the rings without a radial line.
+At ranges under 10, ring intervals are one mile and labels appear every two miles. From 10 to less than 60, rings appear every five miles and labels every 10. From 60 to less than 150, rings appear every 10 miles and labels every 20. At ranges of 150 or more, rings appear every 25 miles and labels every 50. Dark minor rings sit halfway between. Ring labels omit units and sit along a northwest radial, leaving an opening in the rings without a radial line.
 
 The scale bar shows a distance no greater than the selected radar range and fits the available scope width.
 
@@ -114,7 +114,7 @@ The radar legend has a transparent background and aligns each symbol with its la
 - Key N toggles VORs. Key R toggles runways. Key E toggles extended runway centerlines.
 - Key B toggles base legs. The clickable legend orders `B BASE` after `E ERCL`.
 - In two-column legends, `I ILS` starts the second column. Clickable legend entries match their keys.
-- Key I toggles ILS courses and marker beacons. Key D toggles SIDs. Key S toggles STARs.
+- Key I toggles ILS courses and marker beacons. Key S toggles SIDs and STARs together.
 - Key Q toggles RNAV airways. Key J toggles Jet airways. Key V toggles Victor airways. Key W toggles water.
 - Key M toggles METARs. Hidden METARs stop refreshing. Key F toggles flight strips.
 - Key L shows only local readsb aircraft. Click AIRCRAFT to apply the same toggle.

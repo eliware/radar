@@ -28,6 +28,16 @@ test("evicts the oldest entry when the configured capacity is exceeded", () => {
     { id: "C" },
   ]);
 });
+
+test("promotes accessed entries before evicting the least recently used tile", () => {
+  const store = createWaterTileStore(2);
+  store.set("first", [{ id: "A" }]);
+  store.set("second", [{ id: "B" }]);
+  store.get("first");
+  store.set("third", [{ id: "C" }]);
+  expect(store.has("first")).toBe(true);
+  expect(store.has("second")).toBe(false);
+});
 test("returns no paths for an empty or uncached selection", () => {
   const store = createWaterTileStore();
   expect(store.pathsFor([])).toEqual([]);

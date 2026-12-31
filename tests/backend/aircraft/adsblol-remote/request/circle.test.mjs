@@ -49,4 +49,5 @@ test("attaches Retry-After from a failed HTTP response", async () => {
     requestAdsbLolCircle(async () => response, { latitude: 43, longitude: -70 }, 25, ""),
   ).rejects.toMatchObject({ retryAfterMs: 45000 });
   expect(response.headers.get).toHaveBeenCalledWith("retry-after");
+  expect(response.headers.get).toHaveBeenCalledWith("date");
 });
