@@ -1,6 +1,6 @@
-# Radar web API and view
+# radar web API and view
 
-Radar provides a web dashboard, HTTP API, and WebSocket connection. The server reads aircraft data from an SBS/BaseStation TCP connection.
+radar provides a web dashboard, HTTP API, and WebSocket connection. The server reads aircraft data from an SBS/BaseStation TCP connection.
 
 ## Start the app
 
@@ -8,18 +8,18 @@ Use Node.js 26 or later. Run `git lfs install` and `git lfs pull` to retrieve th
 
 The server listens on `0.0.0.0` and uses TCP port `3070` by default. Open `http://localhost:3070` on the server computer. Find its Wi-Fi address and open `http://<computer-ip>:3070` on a device on the same network. Use `Ctrl+C` to stop the server.
 
-Set runtime options in `.env` or the process environment. See [Configuration](configuration.md) for defaults, accepted values, and validation rules. Radar has no authentication or built-in TLS. Limit access to a trusted network, and use an HTTPS proxy when phone compass access needs TLS.
+Set runtime options in `.env` or the process environment. See [Configuration](configuration.md) for defaults, accepted values, and validation rules. radar has no authentication or built-in TLS. Limit access to a trusted network, and use an HTTPS proxy when phone compass access needs TLS.
 
 ## Startup errors
 
-If the web server cannot start, check which process uses `PORT`. Set an available port in `.env`. Start Radar again. Radar closes receiver connections when the web server fails to start.
+If the web server cannot start, check which process uses `PORT`. Set an available port in `.env`. Start radar again. radar closes receiver connections when the web server fails to start.
 
 ## HTTP routes
 
 | Method and path                | Response                                                                                                                                                                                  |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /health`                  | `200` and `{ "status": "ok" }` when the server can answer requests.                                                                                                                       |
-| `GET /ready`                   | `200` and `{ "status": "ready" }` when Radar has an active SBS TCP connection. If disconnected, `503` and `{ "status": "not_ready" }`. Aircraft reception is not required.                |
+| `GET /ready`                   | `200` and `{ "status": "ready" }` when radar has an active SBS TCP connection. If disconnected, `503` and `{ "status": "not_ready" }`. Aircraft reception is not required.                |
 | `GET /api/config`              | Home location, elevation, default range, and heading.                                                                                                                                     |
 | `GET /api/aircraft`            | Current aircraft list.                                                                                                                                                                    |
 | `GET /api/metar`               | Decoded reports for configured airports. `502` if VATSIM data is unavailable.                                                                                                             |
@@ -58,15 +58,15 @@ Send a viewport message to set the view radius and source filter:
 { "type": "viewport", "radiusNm": 20, "localOnly": false }
 ```
 
-Set `radiusNm` to the on-screen radius in nautical miles. Radar rounds the value up and limits it to 1 through 300. Set `localOnly` to `true` to omit remote-only targets. The browser sends this message when its view changes and after it reconnects.
+Set `radiusNm` to the on-screen radius in nautical miles. radar rounds the value up and limits it to 1 through 300. Set `localOnly` to `true` to omit remote-only targets. The browser sends this message when its view changes and after it reconnects.
 
-While clients request remote aircraft, Radar polls the ADSB.lol re-api every 15 seconds after success by default. Set `ADSBLOL_POLL_INTERVAL_MS` to change the interval. Set `ADSBLOL_REMOTE=false` to disable these requests.
+While clients request remote aircraft, radar polls the ADSB.lol re-api every 15 seconds after success by default. Set `ADSBLOL_POLL_INTERVAL_MS` to change the interval. Set `ADSBLOL_REMOTE=false` to disable these requests.
 
-If a response includes `Retry-After`, Radar follows the server's requested wait. Without a valid header, Radar applies exponential backoff with a five-minute limit.
+If a response includes `Retry-After`, radar follows the server's requested wait. Without a valid header, radar applies exponential backoff with a five-minute limit.
 
 Each browser sends its screen radius. The backend queries to the largest connected radius, capped at 300 nautical miles. Polling stops when all clients disconnect.
 
-Remote aircraft are combined with local readsb reports by ICAO address. When both sources report a target, readsb fields replace remote fields. ADSB.lol re-api supplies type codes and callsigns. Radar requests route data only when a remote record lacks a departure or arrival airport code. Local targets are green, remote-only targets are amber, and both sources use bright red for emergency aircraft. Targets fade with age and remote-only targets expire when reports stop.
+Remote aircraft are combined with local readsb reports by ICAO address. When both sources report a target, readsb fields replace remote fields. ADSB.lol re-api supplies type codes and callsigns. radar requests route data only when a remote record lacks a departure or arrival airport code. Local targets are green, remote-only targets are amber, and both sources use bright red for emergency aircraft. Targets fade with age and remote-only targets expire when reports stop.
 
 Key L shows local readsb aircraft only. Clicking AIRCRAFT applies the same toggle without changing its appearance. Browser storage remembers this mode. ADSB.lol polling pauses when all connected browsers select local-only mode and resumes when any browser requests remote aircraft.
 
@@ -96,7 +96,7 @@ A predicted path lasts 60 seconds. Hollow diamond history markers show aircraft 
 
 ADS-B altitude is barometric altitude. It may not match true altitude above mean sea level.
 
-The 3D view uses Three.js. When WebGL cannot start, Radar uses 2D Canvas. Both views show the same aircraft, range rings, reference data, and water outlines. The Canvas view has no vertical height. The 3D camera uses its frustum for reference data and skips overlay points outside its depth planes. Polling uses zoom and viewport dimensions, so tilt does not expand the ADSB.lol radius.
+The 3D view uses Three.js. When WebGL cannot start, radar uses 2D Canvas. Both views show the same aircraft, range rings, reference data, and water outlines. The Canvas view has no vertical height. The 3D camera uses its frustum for reference data and skips overlay points outside its depth planes. Polling uses zoom and viewport dimensions, so tilt does not expand the ADSB.lol radius.
 
 On desktop, move the pointer while holding the left button to turn the view. Hold the right button to pan. Use the scroll wheel to zoom. On mobile, keep home centered. Pinch to zoom and twist two fingers to turn. Panning is disabled on mobile.
 
@@ -106,7 +106,7 @@ On mobile, select FOLLOW PHONE to align the radar with the device compass. Selec
 
 Use the Up and Down arrow keys to change range. Use the Left and Right arrow keys to turn the radar by 15 degrees. In the 3D view, use Ctrl with Up or Down to tilt the camera. Do not use these keys when an editable field has focus.
 
-Use W to show or hide muted lake and ocean outlines. The browser requests vector tiles from OpenFreeMap. It does not use a Radar server proxy or save tiles to disk. Map data attribution appears at lower left.
+Use W to show or hide muted lake and ocean outlines. The browser requests vector tiles from OpenFreeMap. It does not use a radar server proxy or save tiles to disk. Map data attribution appears at lower left.
 
 The radar legend has a transparent background and aligns each symbol with its label. Wide views use two columns. Narrow views use one. Tap or click a layer entry to apply its matching keyboard toggle. M controls METAR and F controls flight strips.
 
@@ -172,6 +172,6 @@ Set these variables to select the screenshot target:
 
 ## Browser assets
 
-The Radar server owns these HTTP and WebSocket routes. It serves `/` and `/style.css` from `public/`, the manifest from `/manifest.webmanifest`, approved PNG icons under `/icons/:filename`, and install screenshots under `/screenshots/:filename`.
+The radar server owns these HTTP and WebSocket routes. It serves `/` and `/style.css` from `public/`, the manifest from `/manifest.webmanifest`, approved PNG icons under `/icons/:filename`, and install screenshots under `/screenshots/:filename`.
 
 Run `npm run build` to create `dist/client.js` and split chunks under `dist/chunks/`. Webpack writes chunks with content-hashed names. The server exposes the bundle as `/client.js` and chunks as `/chunks/:filename`. Missing files and unapproved filenames return `404`. Run the build command again after frontend source changes.

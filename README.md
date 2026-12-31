@@ -26,7 +26,7 @@ Displays decoded aircraft data and aviation reference layers in a web applicatio
 
 ## Features
 
-Radar displays aircraft from an SBS/BaseStation TCP stream. Read the [user guides](docs/README.md) for installation and app details.
+radar displays aircraft from an SBS/BaseStation TCP stream. Read the [user guides](docs/README.md) for installation and app details.
 
 ## Requirements
 
@@ -66,7 +66,7 @@ See the [web guide](docs/web-api.md#http-routes) for HTTP routes and the WebSock
 
 ## Assets
 
-Radar serves app files from `public/` and browser bundles from `dist/`. See the [asset guide](docs/web-api.md#browser-assets) for routes and output names.
+radar serves app files from `public/` and browser bundles from `dist/`. See the [asset guide](docs/web-api.md#browser-assets) for routes and output names.
 
 ## Development server
 

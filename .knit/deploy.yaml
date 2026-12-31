@@ -1,15 +1,15 @@
 version: 1
 on:
   push:
-    deployments:
-      - target: nas
-        cwd: /eliware/radar
-        timeoutMs: 300000
-        commands:
-          - git pull
-          - npm ci
-          - npm test
-          - npm run deploy:compose
+    deployments: []
   tags:
     v*:
-      deployments: []
+      deployments:
+        - target: nas
+          cwd: /eliware/radar
+          timeoutMs: 300000
+          commands:
+            - git pull
+            - npm ci
+            - npm test
+            - npm run deploy:compose

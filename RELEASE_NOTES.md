@@ -11,7 +11,7 @@
 
 - Update `@eliware/common` and `@eliware/test` to 27.0.0. Update Three.js, Webpack, and locked dependencies.
 - Store the FAA NASR database dated December 24, 2026 with Git LFS.
-- Remove the validation-only Dev deployment and keep the NAS deployment on push.
+- Remove the validation-only Dev deployment and deploy to NAS only for version tags.
 - Send matching version-tag notices without opening an SSH connection.
 - Remove Windows task guides and platform-specific instructions for Enterprise Linux support.
 - Refactor airway, ARTCC boundary, METAR, dashboard, legend, tile, and lifecycle helpers into focused modules.
@@ -88,13 +88,13 @@
 ### Added
 
 - Add UAT reception at 978 MHz through dump978 and a second RTL-SDR.
-- Route UAT data through readsb to Radar, FlightAware, and Flightradar24.
+- Route UAT data through readsb to radar, FlightAware, and Flightradar24.
 - Add `npm run deploy:compose` to build and start containers during NAS deployment.
 
 ### Changed
 
 - Replace the locally built readsb container with `ghcr.io/wiedehopf/readsb:latest`.
-- Use eliware's CentOS 10 Node.js 26 image for both Radar Docker stages.
+- Use eliware's CentOS 10 Node.js 26 image for both radar Docker stages.
 - Update the package to 15.2.0 and refresh its dependency lockfile.
 - Refactor ESM modules to use one default export and split rendering, setup, and import responsibilities into focused modules.
 - Expand end-user guides for configuration, Compose deployment, HTTP and WebSocket APIs, browser assets, and screenshot checks.
@@ -122,7 +122,7 @@
 ### Changed
 
 - Update the NASR database to the 2026-10-29 release and document its import and indexing workflow.
-- Use the package version in Radar request user-agent strings and their tests.
+- Use the package version in radar request user-agent strings and their tests.
 - Keep aircraft, airport references, runways, procedures, and other overlays in sync while the 3D camera moves.
 - Make ADSB.lol polling configurable, default it to 15 seconds, and keep remote polling radius tied to the current radar view.
 - Update @eliware/common and outdated direct dependencies. Refresh the lockfile and align package metadata with version 15.

@@ -1,6 +1,6 @@
 # Enterprise Linux Compose deployment
 
-This guide runs Radar and readsb together on Enterprise Linux with RTL-SDR receivers. Docker Compose builds Radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. Radar listens on host TCP port `3070`.
+This guide runs radar and readsb together on Enterprise Linux with RTL-SDR receivers. Docker Compose builds radar locally and pulls readsb and feeder images from GitHub Container Registry (GHCR). The private network carries decoded data. radar listens on host TCP port `3070`.
 
 ## Requirements
 
@@ -14,11 +14,11 @@ The Compose configuration binds `/dev/bus/usb` into readsb and grants access to 
 
 The dump978 container uses the second receiver and decodes UAT at 978 MHz. Set `UAT_SDR_DEVICE` to that receiver's serial number. The decoder exposes raw UAT on private TCP port `30978`. Readsb combines that input with its 1090 MHz receiver.
 
-The Ultrafeeder container reads readsb Beast data at private TCP endpoint `30005`. It has no SDR access. Radar keeps its SBS connection at endpoint `30003`. Set `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` in `.env` for the antenna location and altitude in feet above sea level.
+The Ultrafeeder container reads readsb Beast data at private TCP endpoint `30005`. It has no SDR access. radar keeps its SBS connection at endpoint `30003`. Set `ADSB_LAT`, `ADSB_LON`, and `ADSB_ALT` in `.env` for the antenna location and altitude in feet above sea level.
 
-Radar and both feeders use these location values. Set `ADSBX_SITENAME` to name the ADSBExchange MLAT receiver. Use letters, numbers, underscores, or hyphens. Create a stable `ADSBX_UUID` with `uuidgen` to identify the receiver.
+radar and both feeders use these location values. Set `ADSBX_SITENAME` to name the ADSBExchange MLAT receiver. Use letters, numbers, underscores, or hyphens. Create a stable `ADSBX_UUID` with `uuidgen` to identify the receiver.
 
-The Radar image uses eliware's CentOS 10 Node.js 26 base. The readsb container uses `ghcr.io/wiedehopf/readsb:latest`. Compose checks GHCR for that `latest` tag when you run `docker compose up`.
+The radar image uses eliware's CentOS 10 Node.js 26 base. The readsb container uses `ghcr.io/wiedehopf/readsb:latest`. Compose checks GHCR for that `latest` tag when you run `docker compose up`.
 
 The FlightAware PiAware container reads Beast data at private TCP endpoint `30005` and raw UAT from dump978 at `30978`. It receives data through network connections and does not access the receiver hardware. Its assigned `PIAWARE_FEEDER_ID` is in `.env`, keeping the site identity stable. Claim the receiver through FlightAware. Set its location and antenna altitude on the FlightAware stats page.
 
@@ -38,7 +38,7 @@ Provide the account email and the antenna location. Use no key at the sharing ke
 
 The Ultrafeeder container runs in network-only mode. It sends readsb Beast data from endpoint `30005` to ADSBExchange and ADSB.lol. Each destination uses its own UUID and MLAT connection.
 
-Set a stable `ADSBLOL_UUID` in `.env` for the feeder. Radar accepts an optional `ADSBLOL_API_KEY` for re-api aircraft requests. Keep that key private.
+Set a stable `ADSBLOL_UUID` in `.env` for the feeder. radar accepts an optional `ADSBLOL_API_KEY` for re-api aircraft requests. Keep that key private.
 
 The ADSB.lol MLAT connection uses receiver privacy. This hides the receiver from the public MLAT map. Start the feeder with `docker compose up -d adsblol`. Check `docker compose logs -f adsblol` for both connections.
 
@@ -69,7 +69,7 @@ Run `docker compose logs -f adsblol` after an approved deployment. Check the ADS
 
 To revert, restore the previous Compose configuration with the standalone `adsbx` container. Follow your deployment process before restarting the stack.
 
-Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the host input endpoint. Open Radar at `http://<server-ip>:3070` on the LAN.
+Compose sets `ADSB_HOST=readsb` and `ADSB_PORT=30003`. It does not publish the host input endpoint. Open radar at `http://<server-ip>:3070` on the LAN.
 
 ## Build and check
 
@@ -92,14 +92,14 @@ docker compose up -d --build --remove-orphans
 docker compose ps
 ```
 
-Compose waits for readsb's SBS listener before starting Radar. Check the app endpoints from the host:
+Compose waits for readsb's SBS listener before starting radar. Check the app endpoints from the host:
 
 ```sh
 curl -i http://127.0.0.1:3070/health
 curl -i http://127.0.0.1:3070/ready
 ```
 
-`/health` confirms that Radar responds to requests. `/ready` returns HTTP 200 when Radar connects to readsb and HTTP 503 while that connection is down. Readiness does not depend on aircraft reception. An antenna is not required for a healthy container status.
+`/health` confirms that radar responds to requests. `/ready` returns HTTP 200 when radar connects to readsb and HTTP 503 while that connection is down. Readiness does not depend on aircraft reception. An antenna is not required for a healthy container status.
 
 ## Operate
 
@@ -118,7 +118,7 @@ docker compose ps
 docker compose logs -f radar readsb dump978
 ```
 
-Run these commands to start the receiver decoder again and check Radar's connection:
+Run these commands to start the receiver decoder again and check radar's connection:
 
 ```sh
 docker compose restart readsb
