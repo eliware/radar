@@ -1,4 +1,4 @@
-import { default as createMetarResponse } from "./response.mjs";
+import { default as createMetarResponse } from "./decoded-response.mjs";
 
 function registerMetarRoutes(app, lookup) {
   app.get("/api/metar", async (_request, reply) => {

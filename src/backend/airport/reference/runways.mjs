@@ -1,4 +1,4 @@
-import { default as groupRunwayEnds } from "./groups.mjs";
+import { default as groupRunwayEnds } from "../runway/groups.mjs";
 
 function attachAirportRunways(airports, runwayStatement) {
   if (!airports.length) return [];

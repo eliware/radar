@@ -1,4 +1,4 @@
-import { default as attachAirportRunways } from "./runway/attach.mjs";
+import { default as attachAirportRunways } from "./reference/runways.mjs";
 import { RUNWAY_QUERY } from "./runway/query.mjs";
 import { AIRPORT_QUERY } from "../sql-query-rules.mjs";
 import { default as mapReferenceInRange } from "../reference/range/query.mjs";

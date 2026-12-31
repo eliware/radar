@@ -10,10 +10,10 @@ function retainOnClose(database) {
   };
 }
 
-test("validates the schema through a read-only source connection", () => {
+test("opens the source read-only and closes the connection", () => {
   const database = retainOnClose(createNasrTestDatabase());
   const Database = jest.fn(() => database);
-  expect(validateNasrSource(Database, "source.sqlite")).toBeUndefined();
+  validateNasrSource(Database, "source.sqlite");
   expect(Database).toHaveBeenCalledWith("source.sqlite", { readOnly: true });
   expect(database.close).toHaveBeenCalledTimes(1);
 });

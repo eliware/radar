@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
-import { default as attachAirportRunways } from "../../../../src/backend/airport/runway/attach.mjs";
+import { default as attachAirportRunways } from "../../../../src/backend/airport/reference/runways.mjs";
 
-test("loads runway ends for selected airports and attaches grouped results", () => {
+test("loads runway ends once and attaches grouped results to selected airports", () => {
   const airports = [{ faaId: "PWM" }, { faaId: "BID" }];
   const ends = [
     { airportId: "PWM", runwayId: "09/27", latitude: 43, longitude: -70, alignmentDegrees: 90 },
