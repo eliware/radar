@@ -2,14 +2,26 @@
 
 ## 27.0.0 — 2026-12-31
 
+### Added
+
+- Add NASR import checks for SQLite integrity, required schema, indexes, and query plans.
+- Add documented health and readiness endpoints, browser controls, and responsive screenshot checks.
+
 ### Changed
 
-- Update `@eliware/common` and `@eliware/test` to 27.0.0.
-- Update Three.js and Webpack dependencies.
+- Update `@eliware/common` and `@eliware/test` to 27.0.0. Update Three.js, Webpack, and locked dependencies.
 - Store the FAA NASR database dated December 24, 2026 with Git LFS.
 - Remove the validation-only Dev deployment and keep the NAS deployment on push.
 - Send matching version-tag notices without opening an SSH connection.
 - Remove Windows task guides and platform-specific instructions for Enterprise Linux support.
+- Refactor airway, ARTCC boundary, METAR, dashboard, legend, tile, and lifecycle helpers into focused modules.
+
+### Fixed
+
+- Close receiver connections when the web server cannot start, and manage shutdown and screenshot-page lifecycle edges.
+- Correct airspace outlines, zoom when no aircraft appear, radar controls, receiver timing, cache expiry, and request behavior.
+- Keep airway labels, runway references, METAR ages, and radar overlays aligned across views.
+- Validate remote aircraft records and retry timing, and preserve updated reference data after request failures.
 
 ## 21.0.0 — 2026-12-19
 

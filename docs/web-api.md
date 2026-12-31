@@ -131,7 +131,7 @@ Cached airspace meshes outside the current view are hidden. Overlay points behin
 
 Airport markers use pale gray. Labels sit above the markers. VOR symbols and labels use blue. Runway guides use dark gray dotted lines.
 
-ILS lines and markers use subdued purple, at about half the previous brightness. SID lines use subdued blue. STAR lines use subdued orange. Use `I` to show or hide ILS paths. Use `D` for SID paths and `S` for STAR paths.
+ILS lines and markers use subdued purple, at about half the previous brightness. SID lines use subdued blue. STAR lines use subdued orange. Use `I` to show or hide ILS paths. Use `S` to show or hide SID and STAR paths together.
 
 NASR has no local terminal-control boundary shapes. The radar can show FAA ARTCC boundary points and approximate Class B, C, and D shapes. The class shapes are not official boundaries.
 
