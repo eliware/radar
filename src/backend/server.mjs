@@ -28,7 +28,6 @@ async function createRadarServer({
     airportDatabase,
     metarLookup,
   });
-  if (airportDatabase) app.addHook("onClose", async () => airportDatabase.close());
   registerStaticRoutes(app, { publicRoot, buildRoot, read });
   return app;
 }

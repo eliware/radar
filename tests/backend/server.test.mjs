@@ -40,21 +40,6 @@ test("registers API routes with defaults", async () => {
   );
 });
 
-test("closes the airport database when the server closes", async () => {
-  const app = createApp();
-  const airportDatabase = { close: jest.fn() };
-
-  await createRadarServer({
-    feed: { list: () => [] },
-    airportDatabase,
-    fastifyFactory: () => app,
-  });
-
-  expect(app.addHook).toHaveBeenCalledWith("onClose", expect.any(Function));
-  await app.close();
-  expect(airportDatabase.close).toHaveBeenCalledTimes(1);
-});
-
 test("registers the METAR API when a lookup is available", async () => {
   const app = createApp();
   await createRadarServer({

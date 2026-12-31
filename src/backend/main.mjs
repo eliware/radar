@@ -56,7 +56,7 @@ async function startWebApplication(dependencies) {
     });
   const shutdown = registerApplicationShutdown({
     app,
-    resources: [mergedFeed, enrichedFeed, feed],
+    resources: [mergedFeed, enrichedFeed, feed, airportDatabase],
     log,
     registerSignals: dependencies.registerSignals,
   });

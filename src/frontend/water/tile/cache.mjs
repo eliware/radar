@@ -1,20 +1,19 @@
-import { default as decodeWaterTile } from "./decoder.mjs";
-import { default as createWaterTileRequest } from "./request.mjs";
+import { default as createWaterTileLoader } from "./loader.mjs";
 import { default as createWaterTileStore } from "./store.mjs";
 
 function createWaterTileCache(fetchRef) {
   const cache = createWaterTileStore();
-  const request = createWaterTileRequest(fetchRef);
+  const loader = createWaterTileLoader(fetchRef);
 
   function retain(keys) {
-    request.retain(keys);
+    loader.retain(keys);
   }
 
   function load(tileJson, tile, isRequested) {
     if (cache.has(tile.key)) return Promise.resolve(true);
-    return request.load(tileJson, tile, isRequested).then((buffer) => {
-      if (buffer === null) return false;
-      cache.set(tile.key, decodeWaterTile(buffer, tile));
+    return loader.load(tileJson, tile, isRequested).then((paths) => {
+      if (paths === null) return false;
+      cache.set(tile.key, paths);
       return true;
     });
   }

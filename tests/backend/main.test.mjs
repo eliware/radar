@@ -110,6 +110,16 @@ test("starts Fastify and closes the feed after a signal", async () => {
   expect(runtime.shutdown).toBe(deps.signals.shutdownHook);
 });
 
+test("closes the airport database through application shutdown", async () => {
+  const deps = dependencies();
+  const airportDatabase = { close: jest.fn() };
+  deps.values.createAirportDatabase.mockReturnValue(airportDatabase);
+  const runtime = await startWebApplication(deps.values);
+  await runtime.shutdown();
+  expect(airportDatabase.close).toHaveBeenCalledTimes(1);
+  expect(deps.app.close).toHaveBeenCalledTimes(1);
+});
+
 test("uses default web and feed settings", async () => {
   const deps = dependencies();
   await startWebApplication(deps.values);
@@ -151,6 +161,8 @@ test("passes disabled ADSB.lol remote lookups to the remote source", async () =>
 
 test("closes resources when the web listener fails", async () => {
   const deps = dependencies();
+  const airportDatabase = { close: jest.fn() };
+  deps.values.createAirportDatabase.mockReturnValue(airportDatabase);
   const failure = new Error("port unavailable");
   deps.app.listen.mockRejectedValue(failure);
   await expect(startWebApplication(deps.values)).rejects.toBe(failure);
@@ -158,14 +170,18 @@ test("closes resources when the web listener fails", async () => {
   expect(deps.enrichedFeed.close).toHaveBeenCalledTimes(1);
   expect(deps.feed.close).toHaveBeenCalledTimes(1);
   expect(deps.app.close).toHaveBeenCalledTimes(1);
+  expect(airportDatabase.close).toHaveBeenCalledTimes(1);
 });
 
 test("closes resources when the web server cannot start", async () => {
   const deps = dependencies();
+  const airportDatabase = { close: jest.fn() };
+  deps.values.createAirportDatabase.mockReturnValue(airportDatabase);
   const failure = new Error("server unavailable");
   deps.values.createRadarServer.mockRejectedValue(failure);
   await expect(startWebApplication(deps.values)).rejects.toBe(failure);
   expect(deps.mergedFeed.close).toHaveBeenCalledTimes(1);
   expect(deps.enrichedFeed.close).toHaveBeenCalledTimes(1);
   expect(deps.feed.close).toHaveBeenCalledTimes(1);
+  expect(airportDatabase.close).toHaveBeenCalledTimes(1);
 });

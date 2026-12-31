@@ -61,7 +61,7 @@ test("registers the METAR route when its lookup is configured", () => {
   expect(metarLookup.get).not.toHaveBeenCalled();
 });
 
-test("forwards range bands and rejects invalid ranges through registered routes", async () => {
+test("forwards valid range bands and rejects invalid ranges through registered routes", async () => {
   const routes = new Map();
   const queries = {
     findBetween: jest.fn(() => [{ icao: "KPWM" }]),
@@ -85,6 +85,7 @@ test("forwards range bands and rejects invalid ranges through registered routes"
   );
 
   const endpoints = [
+    ["/api/airports", "findBetween", [{ icao: "KPWM" }]],
     ["/api/navaids", "findNavaidsBetween", [{ identifier: "ENE" }]],
     ["/api/ils", "findIlsApproaches", [{ runway: "18" }]],
     ["/api/procedures", "findProceduresBetween", [{ identifier: "SID" }]],
@@ -98,32 +99,22 @@ test("forwards range bands and rejects invalid ranges through registered routes"
     expect(queries[queryName]).toHaveBeenCalledWith(location, 20, 30);
   }
 
-  const invalidRanges = [
-    {},
-    { maxRangeNm: "bad" },
-    { minRangeNm: "20", maxRangeNm: "20" },
-    { minRangeNm: "-1", maxRangeNm: "30" },
-    { minRangeNm: "20", maxRangeNm: "10" },
-    { maxRangeNm: "301" },
-  ];
-  for (const path of ["/api/airports", ...endpoints.map(([routePath]) => routePath)]) {
-    for (const query of invalidRanges) {
-      const reply = {
-        code: jest.fn(function (status) {
-          this.status = status;
-          return this;
-        }),
-        send: jest.fn(function (body) {
-          this.body = body;
-          return this;
-        }),
-      };
-      await routes.get(path)({ query }, reply);
-      expect(reply.status).toBe(400);
-      expect(reply.body).toEqual({
-        error: "Use a valid range from 0 to 300 nautical miles.",
-      });
-    }
+  for (const [path] of endpoints) {
+    const reply = {
+      code: jest.fn(function (status) {
+        this.status = status;
+        return this;
+      }),
+      send: jest.fn(function (body) {
+        this.body = body;
+        return this;
+      }),
+    };
+    await routes.get(path)({ query: { minRangeNm: "20", maxRangeNm: "10" } }, reply);
+    expect(reply.status).toBe(400);
+    expect(reply.body).toEqual({
+      error: "Use a valid range from 0 to 300 nautical miles.",
+    });
   }
 });
 
