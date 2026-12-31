@@ -11,8 +11,8 @@
 
 - Update `@eliware/common` and `@eliware/test` to 27.0.0. Update Three.js, Webpack, and locked dependencies.
 - Store the FAA NASR database dated December 24, 2026 with Git LFS.
-- Remove the validation-only Dev deployment and deploy to NAS only for version tags.
-- Send matching version-tag notices without opening an SSH connection.
+- Remove the validation-only Dev deployment. Deploy to NAS with SSH for matching `vX.Y.Z` version tags.
+- Send the version-tag notice after deployment. The notice does not open an SSH connection.
 - Remove Windows task guides and platform-specific instructions for Enterprise Linux support.
 - Refactor airway, ARTCC boundary, METAR, dashboard, legend, tile, and lifecycle helpers into focused modules.
 
