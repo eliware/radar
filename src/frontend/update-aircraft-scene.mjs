@@ -39,7 +39,8 @@ function createAircraftSceneUpdater({
     receiveTimes?.remove(removed);
     aircraft.forEach((item) => update(item, false));
     if (isAutoZoom() && Number.isFinite(localFurthestDistanceNm)) {
-      const nextRange = selectDefaultRadarRange([localFurthestDistanceNm], defaultRangeNm);
+      const distances = localFurthestDistanceNm > 0 ? [localFurthestDistanceNm] : [];
+      const nextRange = selectDefaultRadarRange(distances, defaultRangeNm);
       if (nextRange !== radarCamera.range()) radarCamera.setRange(nextRange);
     }
   };

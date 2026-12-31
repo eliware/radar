@@ -25,3 +25,14 @@ test("coordinates target updates, snapshots, remote records, auto-zoom, and draw
   expect(tracker.targets.items().size).toBe(0);
   expect(draw).toHaveBeenCalledTimes(4);
 });
+
+test("restores the configured range when a snapshot has no local aircraft", () => {
+  const state = { autoZoom: true, defaultRangeNm: 35, range: 10 };
+  const tracker = createCanvasRadarAircraftState(
+    { latitude: 43, longitude: -70 },
+    state,
+    jest.fn(),
+  );
+  tracker.updateSnapshot([], 0);
+  expect(state.range).toBe(35);
+});

@@ -105,6 +105,23 @@ test("replaces snapshot targets and sets auto-zoom from local furthest distance"
   expect(state.radarCamera.setRange).toHaveBeenCalledWith(30);
 });
 
+test("restores the configured range when a snapshot has no local aircraft", () => {
+  const state = makeUpdater();
+  state.radarCamera.range.mockReturnValue(10);
+  const updater = createAircraftSceneUpdater({
+    location: { latitude: 43, longitude: -70 },
+    elevationFeet: 300,
+    targets: state.targets,
+    trails: state.trails,
+    receiveTimes: state.receiveTimes,
+    radarCamera: state.radarCamera,
+    isAutoZoom: () => true,
+    defaultRangeNm: 35,
+  });
+  updater.updateSnapshot([], 0);
+  expect(state.radarCamera.setRange).toHaveBeenCalledWith(35);
+});
+
 test("skips invalid snapshot contents and avoids redundant range updates", () => {
   const state = makeUpdater();
   state.radarCamera.range.mockReturnValue(30);

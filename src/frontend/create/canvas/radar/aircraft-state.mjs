@@ -24,7 +24,10 @@ function createCanvasRadarAircraftState(location, state, draw) {
     updateSnapshot(items, localFurthestDistanceNm) {
       reconcileCanvasRadarSnapshot(items, targets, trails, receiveTimes, this.update);
       if (Number.isFinite(localFurthestDistanceNm))
-        updateCanvasRadarAutoZoom(state, [localFurthestDistanceNm]);
+        updateCanvasRadarAutoZoom(
+          state,
+          localFurthestDistanceNm > 0 ? [localFurthestDistanceNm] : [],
+        );
       draw();
     },
     updateRemote(items) {

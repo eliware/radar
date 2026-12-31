@@ -10,6 +10,7 @@ test("draws only exposed shelf rings and walls for overlapping bands", () => {
 
   expect(airportAirspaceEdges(bands, 100)).toEqual({
     rings: [
+      { radius: 10, altitude: 100 },
       { radius: 10, altitude: 500 },
       { radius: 20, altitude: 500 },
       { radius: 20, altitude: 1000 },
@@ -18,6 +19,21 @@ test("draws only exposed shelf rings and walls for overlapping bands", () => {
       { radius: 10, floor: 100, ceiling: 500 },
       { radius: 20, floor: 500, ceiling: 1000 },
     ],
+  });
+});
+
+test("draws a bottom outline at airport ground when a shell starts there", () => {
+  expect(
+    airportAirspaceEdges(
+      [{ innerRadiusNm: 0, outerRadiusNm: 5, floorFeet: 100, ceilingFeet: 2500 }],
+      100,
+    ),
+  ).toEqual({
+    rings: [
+      { radius: 5, altitude: 100 },
+      { radius: 5, altitude: 2500 },
+    ],
+    walls: [{ radius: 5, floor: 100, ceiling: 2500 }],
   });
 });
 

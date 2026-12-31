@@ -7,8 +7,10 @@ function airportAirspaceEdges(bands, groundFeet) {
   ].sort((a, b) => a - b);
   const rings = [];
   const walls = [];
-  for (const level of levels) {
-    if (level <= groundFeet) continue;
+  const visibleLevels = [
+    ...new Set([...levels.filter((value) => value > groundFeet), groundFeet]),
+  ].sort((a, b) => a - b);
+  for (const level of visibleLevels) {
     const ranges = radialChanges(radii, bands, level - 0.01, level + 0.01);
     for (const [inner, outer] of ranges) {
       if (inner > 0) rings.push({ radius: inner, altitude: level });
